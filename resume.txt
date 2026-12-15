@@ -24,8 +24,9 @@ EXPERIENCE
 PROJECTS
   libsig1   Signal linked-device client library in C. Clean room.
   puron     COSMIC panel sensor applet. A rewrite of GNOME Freon.
+  sundog    Weather applet for the COSMIC panel.
   eos       i386 Multiboot kernel written by hand in NASM assembly.
-  jig       Build system for software that agents write.
+  jig       Build system for software written by AI agents.
 
 SKILLS
   Languages   C, x86 assembly (NASM), Bash, Java
@@ -53,4 +54,4 @@ PATENTS
     execution environment
     US 8,302,077  https://patents.google.com/patent/US8302077B2
 
-elalonde.dev/resume | updated 2026-11-24
+elalonde.dev/resume | updated 2026-12-15
