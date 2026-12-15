@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.8.1</title>
-<meta name="description" content="A fix for the activity file of 0.8.0: the supervisor wrote &quot;idle&quot; while the orchestrator session ran a turn.">
+<meta name="description" content="A fix for the activity file added in 0.8.0. The supervisor wrote &quot;idle&quot; while the orchestrator session was in the middle of a turn.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-16-jig-0.8.1/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,11 +131,11 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.8.1</h1></div>
 </div>
-<p>A fix for the activity file of 0.8.0: the supervisor wrote &quot;idle&quot; while the orchestrator session ran a turn.</p>
+<p>A fix for the activity file added in 0.8.0. The supervisor wrote &quot;idle&quot; while the orchestrator session was in the middle of a turn.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The screen reader of the supervisor &quot;jig orch&quot; now knows the top rule of the input box of Claude Code also when Claude Code draws the session name into it. In 0.8.0 it did not, so the supervisor wrote &quot;idle&quot; while the orchestrator session ran a turn, and a project that waited on it got a stall line and never a resumed line.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The supervisor&#39;s screen reader now recognizes the top edge of Claude Code&#39;s input box when Claude Code draws the session name into it. In 0.8.0 it did not, so the supervisor wrote &quot;idle&quot; while the orchestrator was in the middle of a turn. A project waiting on it got a stall event and never a resumed event.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

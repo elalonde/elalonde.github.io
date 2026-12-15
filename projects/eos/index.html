@@ -129,35 +129,35 @@ main{flex-direction:column;flex-wrap:nowrap}
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/libsig1/">libsig1</a></span><span class="pk">library</span><span class="pk ml">spec phase</span></div>
-<p>A Signal linked-device client in C: a library and a WeeChat plugin for 1:1 messages. Built as a clean room from written specs. MIT license.</p>
+<p>A Signal linked-device client in C, made up of a library and a WeeChat plugin for one-to-one messages. It is a clean-room implementation built from written specs. MIT license.</p>
 </div>
 </div>
 <div class="row" data-href="/projects/puron/">
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/puron/">puron</a></span><span class="pk">applet</span><span class="pk ml">in work</span></div>
-<p>A sensor applet for the COSMIC panel. It shows temperatures, fan speeds and voltages, including sensor data for liquid cooling setups. MIT license.</p>
+<p>A sensor applet for the COSMIC panel. It shows temperatures, fan speeds, voltages and liquid cooling readings. MIT license.</p>
 </div>
 </div>
 <div class="row" data-href="/projects/sundog/">
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/sundog/">sundog</a></span><span class="pk">applet</span><span class="pk ml">in work</span></div>
-<p>A weather applet for the COSMIC panel. It shows the current temperature and conditions on the panel, and a click opens the forecast. MIT license.</p>
+<p>A weather applet for the COSMIC panel. It shows the current temperature and conditions, and you click it to open the forecast. MIT license.</p>
 </div>
 </div>
 <div class="row sel" data-href="/projects/eos/">
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/eos/" aria-current="page">eos</a></span><span class="pk">kernel</span><span class="pk ml">in work</span></div>
-<p>A small i386 kernel written by hand in NASM assembly. Loaded by GRUB, it prints a report of the Multiboot information and loads its own GDT.</p>
+<p>A small i386 kernel written by hand in NASM assembly. GRUB loads it, and it prints the Multiboot information and loads its own GDT.</p>
 </div>
 </div>
 <div class="row" data-href="/projects/jig/">
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/jig/">jig</a></span><span class="pk">tooling</span><span class="pk ml">in work</span></div>
-<p>A build system for software that agents write. Each project has an orchestrator, a spec writer and an implementer, and a full record on disk.</p>
+<p>A build system for software written by AI agents. Each project has an orchestrator, a spec writer and an implementer, and everything they do is recorded on disk.</p>
 </div>
 </div>
 </div>
@@ -176,10 +176,10 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Source</span><span class="v"><a href="https://github.com/elalonde/eos">github.com/elalonde/eos</a></span></div>
 </div>
 <p>eos is a kernel written from scratch and by hand in NASM assembly, as an exercise in low-level x86 programming. GRUB 2 loads it as a Multiboot 1 kernel in i386 protected mode, and it runs under QEMU.</p>
-<p>The work began from <a rel="external" href="https://littleosbook.github.io/">The Little Book About OS Development</a> by Erik Helin and Adam Renberg. It has since moved in directions that the book does not cover, but I still use the book as a guiding light.</p>
-<p>The current work is a report of the Multiboot 1 information that GRUB gives to the kernel. At boot, the kernel reads the structure and prints its contents to the screen: the memory limits and the memory map, the boot device and its partitions, the command line, the modules, the ELF section headers, the geometry of the BIOS drives, the ROM configuration table, the name of the boot loader, the APM table, the VBE data and the framebuffer.</p>
-<p>The Multiboot 1 report structure is purely historical now. However, the code that reads and prints it is good practice in assembly. Each section is read only when its flag bit is set. The arrays give their own sizes. A family of printer routines writes bytes, strings, and decimal and hexadecimal numbers to VGA text mode. Each routine has a banner that lists the registers that it changes and the registers that it keeps.</p>
-<p>The eos kernel also defines and loads its own GDT.</p>
+<p>I started from <a rel="external" href="https://littleosbook.github.io/">The Little Book About OS Development</a> by Erik Helin and Adam Renberg. The kernel has since gone in directions that the book does not cover, but I still use the book as a guide.</p>
+<p>Right now the kernel reports the Multiboot 1 information that GRUB passes to it. At boot it reads the structure and prints its contents to the screen: the memory limits and memory map, the boot device and its partitions, the command line, the modules, the ELF section headers, the BIOS drive geometry, the ROM configuration table, the boot loader name, the APM table, the VBE data and the framebuffer.</p>
+<p>The Multiboot 1 structure is only of historical interest now, but reading and printing it is good assembly practice. Each section is read only if its flag bit is set, and the arrays carry their own sizes. A set of printer routines writes bytes, strings, and decimal and hexadecimal numbers in VGA text mode. Each routine starts with a banner that lists the registers it changes and the ones it preserves.</p>
+<p>The kernel also defines and loads its own GDT.</p>
 
 </div>
 </article>

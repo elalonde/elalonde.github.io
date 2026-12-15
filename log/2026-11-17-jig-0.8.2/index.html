@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.8.2</title>
-<meta name="description" content="The pre-commit hook refuses a commit only for a private term that the commit adds, and a new commit-msg hook checks the commit message.">
+<meta name="description" content="The pre-commit hook now blocks a commit only for a private term that the commit adds, and a new commit-msg hook checks the commit message.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-17-jig-0.8.2/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,14 +131,14 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.8.2</h1></div>
 </div>
-<p>The pre-commit hook refuses a commit only for a private term that the commit adds, and a new commit-msg hook checks the commit message.</p>
+<p>The pre-commit hook now blocks a commit only for a private term that the commit adds, and a new commit-msg hook checks the commit message.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig terms check PROJECT&quot; takes two new options: &quot;--staged WORK-TREE&quot; reads only the lines and path names that the staged change adds, and &quot;--message FILE&quot; reads a commit message.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>A commit-msg hook checks the message of each commit for the private terms. &quot;jig start&quot; and &quot;jig new&quot; install it as they do the pre-commit hook.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The pre-commit hook refuses a commit only for a private term that the commit adds, not for one that the product already held.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The hooks and lint A find the &quot;-dev&quot; clone of a linked work tree in any directory.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig terms check PROJECT&quot; has two new options. &quot;--staged WORK-TREE&quot; reads only the lines and path names that the staged change adds, and &quot;--message FILE&quot; reads a commit message.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A commit-msg hook checks each commit message for private terms. &quot;jig start&quot; and &quot;jig new&quot; install it along with the pre-commit hook.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The pre-commit hook blocks a commit only for a private term that the commit adds, not for one that was already in the product.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The hooks and lint A can find the &quot;-dev&quot; clone of a linked work tree in any directory.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

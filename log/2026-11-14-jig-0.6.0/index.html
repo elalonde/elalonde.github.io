@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.6.0</title>
-<meta name="description" content="The first release of the line 0.6: the two clones of a project, the product clone and the &quot;-dev&quot; clone, now sit side by side.">
+<meta name="description" content="The first 0.6 release. A project&#39;s two clones, the product clone and the &quot;-dev&quot; clone, now sit side by side.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-14-jig-0.6.0/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,14 +131,14 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.6.0</h1></div>
 </div>
-<p>The first release of the line 0.6: the two clones of a project, the product clone and the &quot;-dev&quot; clone, now sit side by side.</p>
+<p>The first 0.6 release. A project&#39;s two clones, the product clone and the &quot;-dev&quot; clone, now sit side by side.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The product clone and the &quot;-dev&quot; clone of a project are now siblings in one directory. Before, the product clone was inside the &quot;-dev&quot; clone. The old place still works while no product clone sits beside the &quot;-dev&quot; clone.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>One function finds the other clone of a project. &quot;jig trace&quot;, &quot;jig terms&quot;, &quot;jig privacy&quot;, &quot;jig recompute&quot;, &quot;jig report&quot;, &quot;jig release&quot;, &quot;jig upgrade&quot;, &quot;jig start&quot; and lint A all use it.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig start&quot; gives the sessions of the spec writer, the implementer and the reviewer the product clone as an added directory, because it now sits outside the repository that the session works in.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig new&quot; makes the two clones as siblings, and its templates follow the new layout. It refuses, and writes nothing, when a directory already sits at the place of the product clone with no &quot;-dev&quot; clone beside it.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The product clone and the &quot;-dev&quot; clone are now siblings in one directory. Before, the product clone was inside the &quot;-dev&quot; clone. The old layout still works as long as there is no product clone next to the &quot;-dev&quot; clone.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>A single function now finds a project&#39;s other clone. &quot;jig trace&quot;, &quot;jig terms&quot;, &quot;jig privacy&quot;, &quot;jig recompute&quot;, &quot;jig report&quot;, &quot;jig release&quot;, &quot;jig upgrade&quot;, &quot;jig start&quot; and lint A all use it.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig start&quot; adds the product clone as an extra directory for spec writer, implementer and reviewer sessions, because it is now outside the repository the session works in.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig new&quot; creates the two clones as siblings, and its templates follow the new layout. It stops without writing anything if a directory already exists where the product clone should go and there is no &quot;-dev&quot; clone next to it.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

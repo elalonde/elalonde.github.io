@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: eos defines and loads its own GDT</title>
-<meta name="description" content="eos no longer runs on the segments that GRUB leaves behind: it defines its own GDT and loads it at boot.">
+<meta name="description" content="eos now defines its own GDT and loads it at boot. It no longer runs on the segments that GRUB leaves behind.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-07-21-eos/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -133,7 +133,7 @@ main{flex-direction:column;flex-wrap:nowrap}
 </div>
 <p>eos no longer runs on the segments that GRUB leaves behind. The kernel now defines its own GDT and loads it at boot.</p>
 <p>The table has three entries: the null descriptor, a code segment and a data segment. Both segments are flat: base 0, with a limit of 4 GB.</p>
-<p>The loader disables interrupts, runs lgdt, and loads the data selector into ds, es, fs, gs and ss. It sets the stack pointer directly after ss. A far jump then loads the code selector into cs.</p>
+<p>The loader disables interrupts, runs lgdt, and loads the data selector into ds, es, fs, gs and ss. It sets the stack pointer right after ss, and a far jump then loads the code selector into cs.</p>
 <p>The commit is <a rel="external" href="https://github.com/elalonde/eos/commit/df92949e4bbddb2c0f4279bd5adfac4bc000db63">df92949</a>.</p>
 
 </div>

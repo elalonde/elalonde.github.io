@@ -129,35 +129,35 @@ main{flex-direction:column;flex-wrap:nowrap}
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/libsig1/" aria-current="page">libsig1</a></span><span class="pk">library</span><span class="pk ml">spec phase</span></div>
-<p>A Signal linked-device client in C: a library and a WeeChat plugin for 1:1 messages. Built as a clean room from written specs. MIT license.</p>
+<p>A Signal linked-device client in C, made up of a library and a WeeChat plugin for one-to-one messages. It is a clean-room implementation built from written specs. MIT license.</p>
 </div>
 </div>
 <div class="row" data-href="/projects/puron/">
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/puron/">puron</a></span><span class="pk">applet</span><span class="pk ml">in work</span></div>
-<p>A sensor applet for the COSMIC panel. It shows temperatures, fan speeds and voltages, including sensor data for liquid cooling setups. MIT license.</p>
+<p>A sensor applet for the COSMIC panel. It shows temperatures, fan speeds, voltages and liquid cooling readings. MIT license.</p>
 </div>
 </div>
 <div class="row" data-href="/projects/sundog/">
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/sundog/">sundog</a></span><span class="pk">applet</span><span class="pk ml">in work</span></div>
-<p>A weather applet for the COSMIC panel. It shows the current temperature and conditions on the panel, and a click opens the forecast. MIT license.</p>
+<p>A weather applet for the COSMIC panel. It shows the current temperature and conditions, and you click it to open the forecast. MIT license.</p>
 </div>
 </div>
 <div class="row" data-href="/projects/eos/">
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/eos/">eos</a></span><span class="pk">kernel</span><span class="pk ml">in work</span></div>
-<p>A small i386 kernel written by hand in NASM assembly. Loaded by GRUB, it prints a report of the Multiboot information and loads its own GDT.</p>
+<p>A small i386 kernel written by hand in NASM assembly. GRUB loads it, and it prints the Multiboot information and loads its own GDT.</p>
 </div>
 </div>
 <div class="row" data-href="/projects/jig/">
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/jig/">jig</a></span><span class="pk">tooling</span><span class="pk ml">in work</span></div>
-<p>A build system for software that agents write. Each project has an orchestrator, a spec writer and an implementer, and a full record on disk.</p>
+<p>A build system for software written by AI agents. Each project has an orchestrator, a spec writer and an implementer, and everything they do is recorded on disk.</p>
 </div>
 </div>
 </div>
@@ -176,13 +176,13 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Source</span><span class="v"><a href="https://github.com/elalonde/libsig1">github.com/elalonde/libsig1</a></span></div>
 </div>
 <h2 id="scope">Scope</h2>
-<p>Version 1 is a 1:1 linked-device client: a C library, libsig1, and a WeeChat plugin that uses it. It is not a full replacement for the official clients.</p>
+<p>Version 1 is a linked-device client for one-to-one messages. It consists of a C library, libsig1, and a WeeChat plugin that uses it. It is not meant to replace the official clients.</p>
 <h2 id="method">Method</h2>
-<p>The project is a clean room. A spec writer reads the reference code and writes specs in its own words. A separate implementer, in a different Unix account, builds only from the specs. I review and approve each spec.</p>
+<p>The project is a clean-room implementation. A spec writer reads the reference code and writes specs in its own words. A separate implementer, running under a different Unix account, works only from those specs. I review and approve each spec.</p>
 <h2 id="release-rule">Release rule</h2>
-<p>A release occurs only when three reviewers agree that no quality problem remains: the best available model, an independent third-party reviewer, and I. Each concession is written down and is temporary.</p>
+<p>Nothing is released until three reviewers agree that no quality problems remain: the best available model, an independent third-party reviewer, and me. Any concession is written down and is temporary.</p>
 <h2 id="after-release">After release</h2>
-<p>I will continue to improve the library and to follow changes in the upstream protocol.</p>
+<p>I will keep improving the library and keep up with changes to the upstream protocol.</p>
 
 </div>
 </article>

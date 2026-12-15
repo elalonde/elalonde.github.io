@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.9.1</title>
-<meta name="description" content="Fixes for the trust marks and for &quot;jig report&quot; of 0.9.0, and &quot;jig tag&quot; accepts a review loop that a fix unit closed.">
+<meta name="description" content="Fixes for the trust marks and for &quot;jig report&quot; in 0.9.0. &quot;jig tag&quot; also accepts a review that a fix unit closed.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-17-jig-0.9.1/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,18 +131,18 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.9.1</h1></div>
 </div>
-<p>Fixes for the trust marks and for &quot;jig report&quot; of 0.9.0, and &quot;jig tag&quot; accepts a review loop that a fix unit closed.</p>
+<p>Fixes for the trust marks and for &quot;jig report&quot; in 0.9.0. &quot;jig tag&quot; also accepts a review that a fix unit closed.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig tag&quot; accepts a closed review loop whose must-fix findings a fix unit applied, with no second review: a row of the table &quot;Closed review loops&quot; may have a fourth cell, the ID of the fix unit.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig run-check&quot;, at the time cap or a stop signal, sends SIGTERM to the process group of the command and waits up to 30 seconds before SIGKILL, so that a cleanup can finish.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig batch&quot; stops with exit 15 on a must-fix or should-fix finding that it cannot count, and names its line.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The templates of &quot;jig new&quot; show each celebration at the top of the reply to the owner&#39;s next message, and not before.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig start&quot; and &quot;jig orch&quot; set all the trust marks of a start with one read and one rename of the state file of Claude Code. A write of a session in between is no longer lost.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A folder that the list of a start holds twice gets its trust mark. In 0.9.0 it got no mark, and its session waited at the trust dialog.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig report&quot;, for a product that has no branch of the conf&#39;s name yet, reads every origin branch also for the vector checks. In 0.9.0 only the check of the commits of the unit did so.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The stall check of &quot;jig orch&quot; reads the activity files of the other project in the home of the orchestrator account that the conf file names.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig tag&quot; accepts a review whose must-fix findings were applied by a fix unit, without a second review. A row in the &quot;Closed review loops&quot; table can have a fourth cell with the fix unit&#39;s ID.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>When &quot;jig run-check&quot; hits its time limit or gets a stop signal, it sends SIGTERM to the command&#39;s process group and waits up to 30 seconds before SIGKILL, so cleanup can finish.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig batch&quot; stops with exit 15 when it finds a must-fix or should-fix finding that it cannot count, and names the line.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The templates from &quot;jig new&quot; show each celebration at the top of the reply to the owner&#39;s next message, and not before.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig start&quot; and &quot;jig orch&quot; now set all the trust marks for a start with one read and one rename of Claude Code&#39;s state file. A write by a session in between is no longer lost.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A folder that appears twice in a start&#39;s list now gets its trust mark. In 0.9.0 it got none, and its session waited at the trust dialog.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>For a product that does not yet have the branch named in the conf file, &quot;jig report&quot; now reads every origin branch for the vector checks too. In 0.9.0 it did so only for the check of the unit&#39;s commits.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The stall check in &quot;jig orch&quot; reads the other project&#39;s activity files from the home of the orchestrator account named in the conf file.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

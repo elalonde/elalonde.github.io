@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>elalonde.dev: jig 0.10.22</title>
-<meta name="description" content="The 24 releases from 0.9.2 to 0.10.22 in one entry: the state of a unit now comes from Claude Code hooks, a unit watches its own context size, &quot;jig batch&quot; runs the tasks of different accounts at once, and a release is faster and works on a private repository.">
+<title>elalonde.dev: jig rollup - 0.9.2 through 0.10.22</title>
+<meta name="description" content="jig now learns what each unit is doing from Claude Code hooks, units track their own context size, batches run tasks in several accounts at once, and releases are faster and work in private repositories.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-12-09-jig-0.10.22/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -129,46 +129,154 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Date</span><span>2026-12-09</span></div>
 <div class="kv"><span class="k">Project</span><span><a href="/projects/jig/">jig</a></span></div>
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
-<div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.10.22</h1></div>
+<div class="kv"><span class="k">Subject</span><h1 class="v">jig rollup - 0.9.2 through 0.10.22</h1></div>
 </div>
-<p>The 24 releases from 0.9.2 to 0.10.22 in one entry: the state of a unit now comes from Claude Code hooks, a unit watches its own context size, &quot;jig batch&quot; runs the tasks of different accounts at once, and a release is faster and works on a private repository.</p>
+<p>jig now learns what each unit is doing from Claude Code hooks, units track their own context size, batches run tasks in several accounts at once, and releases are faster and work in private repositories.</p>
 
 <div class="cl">
-<div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig branch&quot; moves a project to another version line. It sets the line in the conf file of each role account and switches each clean clone to the line by fast-forward only. A clone that is not clean stays as it was and is named with the reason. The move to a new line after a minor or major release is now the orchestrator&#39;s work.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch events --next&quot; is a watcher that prints the next event and exits. It keeps a mark, so no line is lost and no line comes twice. It takes several unit IDs and runs one &quot;jig wait&quot; for each, and it holds the OK report line of a row of a running batch, because &quot;jig batch&quot; starts the next row itself.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>The state of a unit now comes from Claude Code hooks, which write it to a state file: starting, busy with a tool, busy with the model, idle, or at a dialog. &quot;jig wait&quot; reads the state file at each poll and compares no screens, so a busy unit does not end the wait, also in a long check that prints nothing. It has new exit codes for an idle unit that holds a commit that is not pushed, for an idle unit with none, and for a fault of the state file.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>A unit watches its own context size. &quot;jig ctx&quot; has the default limits 200000 tokens (start no new step) and 230000 tokens (stop after the last complete pushed commit), and &quot;jig wait&quot; sends the unit one line at each limit. Reports have the new status STOPPED, with a reason, for a unit that stops with steps left, and &quot;jig batch&quot; starts the row of such a unit again, at most 2 times.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig batch&quot; starts each ready row whose account has no running task, so the tasks of different accounts run at once. It writes its refusals and its ends to the event file.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>At a restart of a unit, &quot;jig start&quot; keeps the commits of the worker&#39;s clone that origin does not have, and the session reads its progress file first.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch&quot; announces an idle orchestrator, unless the orchestrator has written why it waits. It reports the loop of another project that is down. When an orchestrator session has no event watcher, a Stop hook of jig refuses once the end of its turn, and the loop types one wake line into a session that stays without a watcher.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig release&quot; publishes and verifies a release on a private product repository, with the token of the project.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig release prepare&quot; takes two options. &quot;--skip-check&quot; skips one row of the checks that fails on a fault of a test. &quot;--no-ci-block&quot; lets one release that the owner names go on with CI not green; the CI runs of that release are recorded in the notes of the GitHub release.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig trace coverage&quot; accepts a requirement whose proof is a check of the phase gate, named in a line that starts with &quot;Checked by:&quot;.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig tag&quot; and &quot;jig start&quot; take the tags of a phase whose number has one lower-case letter after it, for a phase between two numbered phases.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>A release is faster. &quot;jig release prepare&quot; builds its clean-clone proof in one fixed folder for each project, with the compile cache of the account, and runs the proof while it waits for CI. It does not run a row of the checks a second time when the proof has already run its make targets. Only one &quot;prepare&quot; of a project runs at a time, and each run writes a log of its own.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release prepare&quot; makes its scratch folders under a scratch root of the account, not in the small /tmp. Each state folder that a build tool keeps from one run to the next belongs inside the build folder, so that each run gets it new.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>A rerun of &quot;jig release publish&quot; keeps what is already published, and removes only an upload that did not complete. &quot;jig release verify&quot; accepts only a CI run of the release commit.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>In jig&#39;s own repository, the CI run of master ends early when the same commit is already green on its version line, and the push of a tag starts no run. The test suite is faster, and its tests take their times from one scale that holds on a loaded host.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig tag&quot; checks a review loop that a fix unit closed more closely: the fix must change at least one document of its review. The templates of &quot;jig new&quot; give a spec document or a plan at most one review, with one fix unit for its must-fix findings.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig validate prompt&quot; checks the tags of a prompt with the code of &quot;jig start&quot;, and refuses a prompt that does not name &quot;jig ctx&quot;.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The text that every task loads is shorter: about 1,000 tokens of rules that only the orchestrator acts on move from the CLAUDE.md template of &quot;jig new&quot; to the ORCHESTRATOR.md template. No rule changes.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The templates of &quot;jig new&quot; have new rules: for a refused push, for a known security defect of the reference, and that the history of a product is written for a public reader. They also hold more of the owner&#39;s rules for orchestrators. The prompt template tells a unit to edit files with the edit tool, and to wait on CI with a command that ends when CI ends.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig terms check&quot; no longer reads the contents of a file in a translation catalog of a language other than English, because everyday words of other languages match private terms. It still reads the path of each such file. The risk: a private term in the contents of such a file is not found.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig trace check&quot; also passes an ID that a file of its class defines in a form that the coverage of the class reads.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The first line of the status line starts with the name of the tmux session of the pane.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig batch&quot; closes a worker that has reported after 60 seconds by default. It was 600.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The time caps of jig count only the time that the host ran. A stop of the host no longer counts toward the cap of a check, the timeout of &quot;jig wait&quot;, or the time after which &quot;jig orch&quot; takes a running unit or another loop for stalled.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The loop of &quot;jig orch&quot; judges that its orchestrator session has ended only from a reading of tmux; a failed tmux call is no reading. &quot;jig orch stop&quot; leaves no Claude Code session running, and a late reply of tmux at a start is not taken for a failed start.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig wait&quot; gives no early end when it starts before its session.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig release publish&quot; gives each upload a time limit that grows with the size of the file. Before, a large file failed to upload.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The wait for CI of &quot;jig release prepare&quot; ends at once, as not green, when a run cannot turn green. Before, the wait went on for its whole limit of 30 minutes.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig release prepare&quot;: two stops at one time no longer cut short its cleanup.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig trace check&quot; skips binary files, and no longer asks for the ledger entry of the first release commit after a rerun of &quot;jig release prepare&quot;. &quot;jig trace form&quot; no longer stops on a file that is not UTF-8.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig privacy scan&quot; no longer counts the co-author address of the commit trailer as a match.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig report&quot; no longer refuses an implementer report because of a vector commit that the spec writer pushed while the unit ran.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The stall check, &quot;jig orch status&quot; and &quot;wait-on&quot; all find the orchestrator account the same way, from the conf file.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The status line: after a reset of the use, the 5-hour and weekly use fall to the new value.</span></div>
+<div class="d">Changes in 0.10.22 · 2026-12-09</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig terms check&quot; no longer reads the contents of translation files for languages other than English, because ordinary words in other languages were matching private terms. It still checks the file names. A private term inside such a file will not be found.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig trace form&quot; no longer fails on a commit that contains a file that is not UTF-8.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.21 · 2026-12-08</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig release prepare --no-ci-block&quot; lets one release go ahead when CI is not green. It is only for a release that the owner approves by name, and the release notes record the CI results.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;prepare&quot; skips more checks that its clean-clone build has already run: package, package-check and source-archive, as well as check.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Build tools must keep their state inside the build folder. A folder that flatpak-builder left behind after a killed run had broken the next run.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>jig&#39;s own CI no longer runs on a tag push, which saves about 18 minutes per release.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The test suite is faster.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.20 · 2026-12-07</div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig release prepare&quot; stops waiting for CI as soon as a run can no longer pass, such as a run that failed to start. Before, it waited the full 30 minutes.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.19 · 2026-12-07</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>In jig&#39;s own repository, CI on master ends early when the same commit has already passed on its version line. This saves about 14 minutes per release.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Two failures or stop signals that arrive together no longer interrupt the cleanup of &quot;jig release prepare&quot;.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.18 · 2026-12-07</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Releases are faster. &quot;jig release prepare&quot; reuses one build folder and the compile cache, and runs its clean-clone build while it waits for CI.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;prepare&quot; no longer runs the product&#39;s &quot;make check&quot; twice.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Only one &quot;prepare&quot; can run for a project at a time, and each run keeps its own log.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The tests are more reliable on a busy host, and &quot;make check&quot; prints how long each test took.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.17 · 2026-12-06</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The instructions that every task loads are about 1,000 tokens shorter. Rules that only the orchestrator needs moved to the orchestrator&#39;s own file. No rule changed.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.16 · 2026-12-06</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig validate prompt&quot; checks tag names the same way &quot;jig start&quot; does, so a prompt that passes validation is not refused at start.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Time limits no longer count the time when the host was paused. Before, a check could hit its limit the moment the host resumed.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.15 · 2026-12-05</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>jig notices an orchestrator session that has no event watcher running. A hook blocks the end of the turn once, and the loop then wakes the session.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release verify&quot; only accepts a CI run of the release commit itself.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The watcher holds back a unit&#39;s OK report while a batch is running, because the batch starts the next unit on its own.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>After the host has been paused, &quot;jig orch&quot; waits before it reports other loops as stalled.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig wait&quot; no longer ends early when it starts before its session does.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.14 · 2026-12-02</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig release prepare --skip-check&quot; skips one check that fails because of a faulty test.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig tag&quot; and &quot;jig start&quot; accept tags for a phase that sits between two numbered phases and is named with a letter after the number.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A project can raise the &quot;jig ctx&quot; limits for its orchestrator, to allow for the context that the harness itself uses.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release prepare&quot; keeps its scratch folders out of /tmp, which is small, and removes them even after a failure.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.13 · 2026-12-01</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig batch&quot; runs tasks in different accounts at the same time.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A restarted unit keeps its unpushed commits and reads its progress file first.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig wait&quot; ignores processes that started with the session, so a long-running tool server does not keep the wait open.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>New projects get more of the owner&#39;s standing rules for orchestrators.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.12 · 2026-12-01</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Claude Code hooks now report what each unit is doing: starting, running a tool, waiting on the model, idle, or at a dialog. &quot;jig wait&quot; reads that state and no longer compares terminal screens.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig wait&quot; has new exit codes for an idle unit with nothing left to push and for a broken state file.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>A busy unit never ends the wait, even during a long check that prints nothing.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig batch&quot; stops when &quot;jig wait&quot; reports an idle or broken unit. It used to wait again.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.11 · 2026-11-30</div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig orch stop&quot; now also ends the Claude Code process when it runs under a wrapper, so nothing is left running.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A slow tmux reply at startup is no longer treated as a failed start.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig release prepare&quot; can build a Rust product offline on a host that uses sccache.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.10 · 2026-11-30</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>jig reports when another project&#39;s loop on the same host has died without being stopped.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig batch&quot; closes a worker 60 seconds after it reports. It used to wait 600.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The &quot;jig orch&quot; loop no longer mistakes a failed or slow tmux call for the end of its session.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.9 · 2026-11-29</div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig privacy scan&quot; no longer flags the co-author address in the Co-Authored-By commit trailer.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.8 · 2026-11-28</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Units keep track of their own context size. &quot;jig ctx&quot; tells a unit to start no new step at 200,000 tokens and to stop at 230,000.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A unit that stops with work left reports STOPPED with a reason. &quot;jig batch&quot; restarts it up to two times.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig wait&quot; warns the unit it is waiting on when the unit reaches each limit.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig validate prompt&quot; rejects a prompt that does not mention &quot;jig ctx&quot;.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.7 · 2026-11-28</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The status line now starts with the name of the tmux session, then the user name.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.6 · 2026-11-27</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Running &quot;jig release publish&quot; again keeps everything already published and only replaces an upload that did not finish.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Large release files no longer time out during upload. The time limit now grows with the size of the file.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Uploads send a User-Agent header, which GitHub requires.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.5 · 2026-11-26</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig trace coverage&quot; accepts a requirement that is proven by a phase-gate check and not by a product test. A &quot;Checked by:&quot; line under the requirement names the check.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.4 · 2026-11-26</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig release&quot; can publish and verify a release in a private repository. Before, &quot;publish&quot; failed after it had already created the tag and the GitHub release.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;publish&quot; checks whether the repository is public or private before it does anything, and stops if it cannot tell.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>New projects are told to write commit history for a public reader, because a private project can become public later.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.3 · 2026-11-20</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch&quot; sends an event when the orchestrator has no unit running, unless the orchestrator has written down why it is waiting.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig batch&quot; logs an event when it refuses a batch file and when a batch ends.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig wait&quot; has a new exit code for a unit that has stopped at its prompt with a commit it has not pushed.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>New projects get a rule for a refused push: fetch, rebase and push again, up to three times, then escalate.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig report&quot; no longer rejects an implementer&#39;s report because the spec writer pushed test vectors while the unit ran.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The status line shows the right usage after a usage reset.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.2 · 2026-11-19</div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig trace check&quot; skips binary files. In 0.10.1 it read them and could report IDs that do not exist.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.1 · 2026-11-18</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>When git refuses to switch a clone, &quot;jig branch&quot; shows git&#39;s whole message, including the files in the way.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The prompt template tells units to edit files with the edit tool, not with shell heredocs or scripts.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>New projects get a rule for handling a known security defect in the reference code.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Running &quot;jig release prepare&quot; a second time no longer fails &quot;jig trace check&quot; because the first release commit has no ledger entry.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.0 · 2026-11-18</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig branch&quot; moves a project to another version line. It only fast-forwards clean clones. A clone with local changes is left alone and reported.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch events --next&quot; can watch several units at once.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>After a minor or major release, the orchestrator moves the project to the new line itself.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig trace check&quot; accepts an ID that is defined in one of its class&#39;s own files, such as a question heading.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.9.2 · 2026-11-18</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch events --next&quot; prints the next event and exits. It remembers where it stopped, so an event that arrives while no watcher is running is neither lost nor shown twice.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig tag&quot; is stricter about a review that a fix unit closed: the fix must have changed at least one of the reviewed documents.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>New projects give each spec or plan one review at most. One fix unit handles the must-fix findings, and the rest go to a backlog file.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The stall check and &quot;jig orch status&quot; now look up the orchestrator account the same way.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Several tests no longer fail on a slow CI runner.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>
@@ -178,7 +286,7 @@ main{flex-direction:column;flex-wrap:nowrap}
 </div>
 <nav aria-label="Entries" class="cl tap">
 <div class="kv"><span class="k">newer</span><span class="v"><a href="/log/2026-12-14-sundog-1.0.0/" data-key="k">sundog 1.0.0</a></span></div>
-<div class="kv"><span class="k">older</span><span class="v"><a href="/log/2026-12-07-puron-1.9.2/" data-key="j">puron 1.9.2</a></span></div>
+<div class="kv"><span class="k">older</span><span class="v"><a href="/log/2026-12-07-puron-1.9.2/" data-key="j">puron rollup - 1.8.0 through 1.9.2</a></span></div>
 <div class="kv"><span class="k">index</span><span class="v"><a href="/log/" data-key="q">log</a></span></div>
 </nav>
 <div class="d ph-hide">j older · k newer · q back to the log</div>

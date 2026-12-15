@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>elalonde.dev: puron 1.9.2</title>
-<meta name="description" content="The four releases from 1.8.0 to 1.9.2 in one entry: labels and tooltips for the pinned values on the panel, Restore Defaults, a refined look of the popup, and updated dependencies.">
+<title>elalonde.dev: puron rollup - 1.8.0 through 1.9.2</title>
+<meta name="description" content="Labels and tooltips for pinned readings on the panel, a Restore Defaults button, a cleaner popup and updated dependencies.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-12-07-puron-1.9.2/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -129,27 +129,42 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Date</span><span>2026-12-07</span></div>
 <div class="kv"><span class="k">Project</span><span><a href="/projects/puron/">puron</a></span></div>
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
-<div class="kv"><span class="k">Subject</span><h1 class="v">puron 1.9.2</h1></div>
+<div class="kv"><span class="k">Subject</span><h1 class="v">puron rollup - 1.8.0 through 1.9.2</h1></div>
 </div>
-<p>The four releases from 1.8.0 to 1.9.2 in one entry: labels and tooltips for the pinned values on the panel, Restore Defaults, a refined look of the popup, and updated dependencies.</p>
+<p>Labels and tooltips for pinned readings on the panel, a Restore Defaults button, a cleaner popup and updated dependencies.</p>
 
 <div class="cl">
-<div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>Each pinned temperature on the panel button has a short label between its icon and its value that names its kind of device, such as &quot;CPU 45°C&quot;. The labels are CPU, GPU, NVMe, Drive, Wi-Fi, LAN and RAM. The switch &quot;Show Label on Panel&quot; on the Settings page turns the labels on and off; it is on by default.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>When two pinned values would have the same label, each label adds the first fact that tells them apart, such as the CPU socket (&quot;CPU P0&quot;), the graphics card&#39;s vendor (&quot;GPU AMD&quot;) or the drive size (&quot;NVMe 1TB&quot;). When no fact tells them apart, a small number sits on the corner of each one&#39;s icon.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>Hovering a pinned value on the panel button shows a tooltip with the name of its device, followed by the reading&#39;s line in the popup.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>Restore Defaults, in a new card &quot;Defaults&quot; at the end of the Settings page, sets every Puron setting and the pinned readings back to those of a new install. It asks first.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The three pages of the popup have a refined look. A temperature that runs warm or hot sits on a small chip in its color, so that its state shows by shape as well as by color, and a reading with no value shows a grey &quot;N/A&quot;. The sections of the readings are set apart by space instead of lines, and each device&#39;s name is a small grey heading above its card.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;Settings&quot; and &quot;About&quot; at the foot of the popup are two rounded buttons side by side. On the About page, the version sits in a small pill, and a colored dot stands before the state of each sensor source.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The CPU, the tile of the Temperature section and the tile of the Settings section &quot;Generic Sensor Providers&quot; take the desktop&#39;s accent color instead of orange.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The boxes of the values on the panel button keep their widths when a setting changes, so the panel jumps less. With the labels on, each value sits at the left of its box, and the panel button leaves more space between its items, so that it matches other COSMIC panel applets.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The applet&#39;s text uses the font that the COSMIC theme sets.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The new texts are translated into German, Spanish, French, Italian, Brazilian Portuguese and Swedish. These translations are machine-assisted; corrections are welcome.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>Updated dependencies, among them libcosmic to its newest upstream version, url 2.5.9, which fixes a stack overflow (RUSTSEC-2026-0592), and udisks2 0.4, which removes gettext-rs 0.7.7, whose locale setup could break memory safety (RUSTSEC-2026-0244). The lm-sensors bindings stay at 0.5.1, so that Puron still builds from source on Ubuntu 24.04.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The license notices give the license of the udisks2 library as LGPL-2.0-or-later.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>When the poll interval field on the Settings page was emptied and the page was then left, Puron stored 1 second and polled every second. An emptied field now keeps the old value.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>With an icon theme that lacks one of Puron&#39;s icons, a tile or a button in the popup could show a different icon in its place. That place now stays empty.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A software center showed each release one day early in time zones west of UTC. Each release now carries its date at noon UTC.</span></div>
+<div class="d">Changes in 1.9.2 · 2026-12-07</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Dependencies are updated, including libcosmic to its newest upstream version, udisks2 0.4 with zbus 6, serde_json 1.0.156 and png 0.18.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The udisks2 update removes gettext-rs 0.7.7, whose locale setup could break memory safety (RUSTSEC-2026-0244).</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The lm-sensors bindings stay at 0.5.1, so Puron still builds from source on Ubuntu 24.04, which has an older libsensors than newer bindings need.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The applet&#39;s text now uses the font set in the COSMIC theme. This comes with the libcosmic update.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The license notices now list the udisks2 library as LGPL-2.0-or-later.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 1.9.1 · 2026-12-06</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>With labels shown, the panel button leaves more space between each label and its value and between items, to match other COSMIC panel applets.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 1.9.0 · 2026-12-02</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Each pinned temperature on the panel button has a short label between its icon and its value that says what kind of device it is, such as &quot;CPU 45°C&quot;. The labels are CPU, GPU, NVMe, Drive, Wi-Fi, LAN and RAM. Fan, voltage and power values have no label, because the unit and the icon already say what they are. The &quot;Show Label on Panel&quot; switch in Display Options turns the labels on and off, and it is on by default.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Hover over a pinned value on the panel button to see a tooltip with the name of its device and the reading&#39;s line from the popup.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>When two pinned values would get the same label, each label adds a detail to tell them apart: the CPU socket (&quot;CPU P0&quot;), a group&#39;s Maximum line (&quot;CPU Max&quot;), the graphics card&#39;s vendor (&quot;GPU AMD&quot;), the drive size (&quot;NVMe 1TB&quot;) or the CPU core (&quot;CPU core 3&quot;). If nothing tells them apart, such as two drives of the same model, each icon gets a small number.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Restore Defaults, in a new &quot;Defaults&quot; card at the end of the Settings page, resets every Puron setting and the pinned readings to those of a new install. It asks for confirmation first.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The value boxes on the panel button keep their widths when you change a setting, so the panel jumps less. A box shrinks again only when the temperature unit changes, when the sensor leaves the panel button, when Restore Defaults runs, or when Puron starts.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>With labels on, each value is left-aligned in its box, so the gap after the label stays the same.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Dependencies are updated, including url 2.5.9, which fixes a stack overflow (RUSTSEC-2026-0592).</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The new texts are translated into German, Spanish, French, Italian, Brazilian Portuguese and Swedish. The translations are machine-assisted, and corrections are welcome.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 1.8.0 · 2026-11-29</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The popup&#39;s three pages have a cleaner look. A warm or hot temperature sits on a small colored chip, so you can tell its state by shape as well as by color. A reading with no value shows a grey &quot;N/A&quot;. Sections are separated by space where they used to have lines, and each device name is a small grey heading above its card.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;Settings&quot; and &quot;About&quot; at the bottom of the popup are now two rounded buttons side by side, and &quot;Back&quot; on the Settings and About pages is a small rounded button.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>On the About page, the version is shown in a small pill, and a colored dot shows the state of each sensor source.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The CPU, the Temperature tile and the &quot;Generic Sensor Providers&quot; tile now use the desktop&#39;s accent color. They used to be orange.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Clearing the poll interval field on the Settings page and then leaving the page made Puron store 1 second and poll every second. A cleared field now keeps the old value.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>With an icon theme that is missing one of Puron&#39;s icons, a tile or button in the popup could show the wrong icon. That spot now stays empty.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Software centers showed each release a day early in time zones west of UTC. Each release now carries its date at noon UTC, so it appears on the day it was made.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>
@@ -158,7 +173,7 @@ main{flex-direction:column;flex-wrap:nowrap}
 </div>
 </div>
 <nav aria-label="Entries" class="cl tap">
-<div class="kv"><span class="k">newer</span><span class="v"><a href="/log/2026-12-09-jig-0.10.22/" data-key="k">jig 0.10.22</a></span></div>
+<div class="kv"><span class="k">newer</span><span class="v"><a href="/log/2026-12-09-jig-0.10.22/" data-key="k">jig rollup - 0.9.2 through 0.10.22</a></span></div>
 <div class="kv"><span class="k">older</span><span class="v"><a href="/log/2026-11-24-puron/" data-key="j">Puron is now in the COSMIC Store!</a></span></div>
 <div class="kv"><span class="k">index</span><span class="v"><a href="/log/" data-key="q">log</a></span></div>
 </nav>

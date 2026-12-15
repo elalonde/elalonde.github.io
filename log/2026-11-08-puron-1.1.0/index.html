@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: puron 1.1.0</title>
-<meta name="description" content="The popup shows every reading at once, grouped by device, and a click on a line puts it on the panel.">
+<meta name="description" content="The popup now shows every reading at once, grouped by device. Click a reading to show it on the panel.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-08-puron-1.1.0/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,17 +131,17 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">puron 1.1.0</h1></div>
 </div>
-<p>The popup shows every reading at once, grouped by device, and a click on a line puts it on the panel.</p>
+<p>The popup now shows every reading at once, grouped by device. Click a reading to show it on the panel.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The popup shows everything at once, in the sections Temperature, Fan, Voltage and Power. Nothing opens or closes any more, so the arrows and the &quot;Group Items&quot; settings are gone.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>Temperatures are listed by device: the CPU first, with every CPU reading under it, then GPUs, drives and other chips, each under its name, or the label you set in lm-sensors on a drive&#39;s &quot;Composite&quot; sensor.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>A device with several readings also has a &quot;Maximum&quot; line, the highest of them at each poll, and marks one line &quot;(default)&quot;: the CPU&#39;s package reading, a drive&#39;s composite reading, otherwise the first.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>A click on a line checks it, and a checked line shows on the panel; several can be checked, and the panel shows them in popup order. A new install checks each &quot;(default)&quot; line. The Maximum that version 1.0.0 pinned moves to the CPU&#39;s default line, once.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>With lm-sensors and the &quot;nvme-cli&quot; switch both on, a drive no longer shows the same reading twice: the lm-sensors line stays, and a pin on the other one moves to it.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The check mark is a small fixed size with a gap before the text, and section headings are drawn stronger.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>Every line stays on one line. The popup grows to fit, and text over 44 characters is shortened with &quot;…&quot;. A popup taller than its limit scrolls.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The popup shows everything at once under four headings: Temperature, Fan, Voltage and Power. Nothing expands or collapses any more, so the arrows and the &quot;Group Items&quot; settings are gone.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Temperatures are grouped by device. The CPU comes first with all its readings, then GPUs, drives and other chips. Each device is listed under its name, or under the label you set in lm-sensors on a drive&#39;s &quot;Composite&quot; sensor.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>A device with several readings also gets a &quot;Maximum&quot; line, which is the highest reading at each poll. One line per device is marked &quot;(default)&quot;: the package reading for a CPU, the composite reading for a drive, and the first reading for anything else.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Click a line to check it, and it appears on the panel. You can check several, and the panel shows them in the same order as the popup. A new install checks each &quot;(default)&quot; line. If you had Maximum pinned in 1.0.0, the pin moves once to the CPU&#39;s default line.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>When lm-sensors and the &quot;nvme-cli&quot; switch are both on, a drive no longer shows the same reading twice. The lm-sensors line stays, and a pin on the other line moves to it.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The check mark has a small fixed size with a gap before the text, and section headings stand out more.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Every reading stays on one line. The popup grows to fit, and text longer than 44 characters is cut short with &quot;…&quot;. A popup that gets too tall scrolls.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

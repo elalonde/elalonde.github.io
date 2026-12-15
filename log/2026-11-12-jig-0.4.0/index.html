@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.4.0</title>
-<meta name="description" content="The first public release: jig now makes its own releases and the releases of the projects that it builds.">
+<meta name="description" content="The first public release. jig can now make its own releases and the releases of the projects it builds.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-12-jig-0.4.0/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,15 +131,15 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.4.0</h1></div>
 </div>
-<p>The first public release: jig now makes its own releases and the releases of the projects that it builds.</p>
+<p>The first public release. jig can now make its own releases and the releases of the projects it builds.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig release&quot; prepares a release, publishes it and compares the published files with the staged ones. It waits for green CI and proves the release commit from a clean clone with an offline build of the source archive.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig terms check&quot; looks for private terms in the product, its commit messages and its built files. &quot;jig privacy scan&quot; looks for serials, host names, addresses, UUIDs and MAC addresses in fixtures and captures.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig upgrade&quot; downloads a release, checks it against its SHA256SUMS and installs it. &quot;jig changelog --since&quot; prints the entries after a version.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>The make targets &quot;version-bump&quot;, &quot;package&quot;, &quot;package-check&quot; and &quot;source-archive&quot; for the product.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig new&quot; gives a new product a CI workflow that runs &quot;make check&quot; on every push.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig release&quot; prepares a release, publishes it and checks the published files against the staged ones. It waits for CI to pass, then proves the release commit by building the source archive offline from a clean clone.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig terms check&quot; looks for private terms in the product, its commit messages and its built files. &quot;jig privacy scan&quot; looks for serial numbers, host names, addresses, UUIDs and MAC addresses in fixtures and captures.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig upgrade&quot; downloads a release, verifies it against its SHA256SUMS and installs it. &quot;jig changelog --since&quot; prints the changelog entries after a given version.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Products get four new make targets: &quot;version-bump&quot;, &quot;package&quot;, &quot;package-check&quot; and &quot;source-archive&quot;.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig new&quot; sets up a CI workflow for a new product that runs &quot;make check&quot; on every push.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

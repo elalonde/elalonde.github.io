@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.8.0</title>
-<meta name="description" content="The first release of the line 0.8: an orchestrator can say that it waits on another project and learns when that project stalls, &quot;jig new&quot; takes a product that already exists, and the trace reads Rust and C.">
+<meta name="description" content="The first 0.8 release. An orchestrator can record that it is waiting on another project and is told when that project stalls. &quot;jig new&quot; can adopt an existing product, and the trace tools read Rust and C.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-16-jig-0.8.0/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,21 +131,21 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.8.0</h1></div>
 </div>
-<p>The first release of the line 0.8: an orchestrator can say that it waits on another project and learns when that project stalls, &quot;jig new&quot; takes a product that already exists, and the trace reads Rust and C.</p>
+<p>The first 0.8 release. An orchestrator can record that it is waiting on another project and is told when that project stalls. &quot;jig new&quot; can adopt an existing product, and the trace tools read Rust and C.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>The supervisor &quot;jig orch&quot; writes the activity of its project to a file once a minute: &quot;unit&quot;, &quot;busy&quot;, &quot;idle&quot; or &quot;down&quot;. &quot;jig orch PROJECT status&quot; prints it.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch PROJECT wait-on OTHER WHAT&quot; records that the orchestrator waits on another project of the host. When that project has been idle or down for the stall time, 15 minutes unless the host config sets &quot;ORCH_STALL_MINUTES&quot;, the supervisor writes a &quot;stall&quot; event, and a &quot;resumed&quot; event when the project works again.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch PROJECT rollover&quot; lets the orchestrator session end itself, so that the supervisor starts the next session. Before, a person had to type &quot;/exit&quot;.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig new PROJECT --existing&quot; sets up a project whose product repository already exists on GitHub. It writes no file into the product.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig trace gen&quot; and lint A read the comments of Rust files and of C files and headers. &quot;jig trace form&quot; names the Rust method or the C function that a change falls in.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig start&quot; accepts a kickoff tag on the ROLE line of an implementer unit while origin holds no spec tag, so a project can run implementer units between its kickoff and its first spec tag.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>The &quot;CLAUDE.md&quot; that &quot;jig new&quot; writes has a new section, &quot;Commit message standard&quot;. &quot;jig start&quot; refuses an implementer prompt whose ROLE line does not name it and &quot;Comment standard&quot;.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig trace gen&quot; reads &quot;specs/id-map.tsv&quot;, as &quot;jig trace check&quot; does: an old ID in a comment is written into the trace as the new IDs of its row.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The orchestrator template starts a batch detached, so that a rollover leaves it running, and has a new section, &quot;Waiting on another project&quot;.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>When the supervisor loop ends, it looks for forks of its last session at once and again a fork window later (60 seconds unless set), also at a stop. Before, a fork that showed up after a stop was never ended, and the next start ran a second orchestrator beside it. A stop therefore now takes at least the fork window.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The tests of the orchestrator loop, the release and the status line no longer depend on wall-clock margins.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The supervisor writes its project&#39;s activity to a file once a minute: &quot;unit&quot;, &quot;busy&quot;, &quot;idle&quot; or &quot;down&quot;. &quot;jig orch PROJECT status&quot; prints it.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch PROJECT wait-on OTHER WHAT&quot; records that the orchestrator is waiting on another project on the host. If that project is idle or down for 15 minutes (or for &quot;ORCH_STALL_MINUTES&quot; from the host config), the supervisor writes a &quot;stall&quot; event. It writes a &quot;resumed&quot; event when the project is working again.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch PROJECT rollover&quot; lets the orchestrator session end itself so that the supervisor starts the next one. Before, a person had to type &quot;/exit&quot;.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig new PROJECT --existing&quot; sets up a project whose product repository already exists on GitHub. It writes nothing into the product.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig trace gen&quot; and lint A read comments in Rust files and in C files and headers. &quot;jig trace form&quot; names the Rust method or C function that a change falls in.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig start&quot; accepts a kickoff tag on the ROLE line of an implementer unit when origin has no spec tag yet. A project can now run implementer units between its kickoff and its first spec tag.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The &quot;CLAUDE.md&quot; that &quot;jig new&quot; writes has a new &quot;Commit message standard&quot; section. &quot;jig start&quot; rejects an implementer prompt whose ROLE line does not name it along with &quot;Comment standard&quot;.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig trace gen&quot; now reads &quot;specs/id-map.tsv&quot;, as &quot;jig trace check&quot; does. An old ID in a comment is written into the trace as the new IDs from its row.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The orchestrator template starts batches detached, so a rollover leaves them running. It also has a new section, &quot;Waiting on another project&quot;.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>When the supervisor loop ends, it looks for forks of its last session right away and again after the fork window (60 seconds by default), including at a stop. Before, a fork that appeared after a stop was never ended, and the next start ran a second orchestrator alongside it. A stop now takes at least as long as the fork window.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The tests for the orchestrator loop, the release and the status line no longer depend on wall-clock timing.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

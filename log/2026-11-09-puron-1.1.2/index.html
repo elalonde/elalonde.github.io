@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: puron 1.1.2</title>
-<meta name="description" content="Fixes in Sensor Settings, and Puron no longer keeps settings in the current directory.">
+<meta name="description" content="Fixes in Sensor Settings. Puron also no longer keeps settings in the current directory.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-09-puron-1.1.2/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,15 +131,15 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">puron 1.1.2</h1></div>
 </div>
-<p>Fixes in Sensor Settings, and Puron no longer keeps settings in the current directory.</p>
+<p>Fixes in Sensor Settings. Puron also no longer keeps settings in the current directory.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>With every sensor provider switched off, a change in Sensor Settings now updates the panel at once.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Closing Sensor Settings keeps a poll interval that was typed but not yet confirmed.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A failed save in Sensor Settings now shows &quot;Settings could not be saved&quot; until a save succeeds.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Without a user configuration directory, Puron and Sensor Settings no longer read or write settings in the current directory.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The diagnostics log no longer says a liquidctl run did not start when it started but could not be watched to its end.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>With every sensor provider switched off, a change in Sensor Settings now updates the panel right away.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Closing Sensor Settings no longer discards a poll interval that you typed but did not confirm.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>When a save fails, Sensor Settings shows &quot;Settings could not be saved&quot; until a save succeeds.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>If there is no user configuration directory, Puron and Sensor Settings no longer read or write settings in the current directory.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The diagnostics log no longer says that a liquidctl run did not start when it did start but could not be followed to the end.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

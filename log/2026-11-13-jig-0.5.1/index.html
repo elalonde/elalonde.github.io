@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.5.1</title>
-<meta name="description" content="The supervisor keeps the tmux session of the orchestrator across a rollover and a stop, so an attached tmux client stays attached.">
+<meta name="description" content="The supervisor keeps the orchestrator&#39;s tmux session through a rollover or a stop, so an attached tmux client stays attached.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-13-jig-0.5.1/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,16 +131,16 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.5.1</h1></div>
 </div>
-<p>The supervisor keeps the tmux session of the orchestrator across a rollover and a stop, so an attached tmux client stays attached.</p>
+<p>The supervisor keeps the orchestrator&#39;s tmux session through a rollover or a stop, so an attached tmux client stays attached.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch PROJECT status&quot; prints the state of the pane (live, dead or none) and whether the session is the supervisor&#39;s own.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The supervisor &quot;jig orch&quot; keeps the tmux session of the orchestrator when Claude Code exits. It starts the next Claude Code session in the same pane, so a tmux client that is attached stays attached.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig orch PROJECT stop&quot; ends Claude Code in the pane and leaves the tmux session; it never kills the session. The next start uses the same pane.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>Before it touches a session, the supervisor tests that the session is its own. &quot;start&quot; refuses a session that is not, and &quot;stop&quot; leaves it as it is.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The orchestrator template of &quot;jig new&quot; asks for a celebration of every release, sized by the version change.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A Claude Code session that starts again in the same pane no longer takes the context figure of the session before it and rolls over at once.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch PROJECT status&quot; prints the state of the pane (live, dead or none) and whether the session belongs to the supervisor.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The supervisor keeps the orchestrator&#39;s tmux session when Claude Code exits. It starts the next Claude Code session in the same pane, so an attached tmux client stays attached.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig orch PROJECT stop&quot; ends Claude Code in the pane but never kills the tmux session. The next start reuses the pane.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Before it touches a session, the supervisor checks that the session is its own. &quot;start&quot; refuses to use a session that is not, and &quot;stop&quot; leaves it alone.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The orchestrator template from &quot;jig new&quot; asks for a celebration of every release, scaled to the size of the version change.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A Claude Code session that restarts in the same pane no longer picks up the previous session&#39;s context figure and rolls over immediately.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

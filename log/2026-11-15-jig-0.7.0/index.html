@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.7.0</title>
-<meta name="description" content="The first release of the line 0.7: heavy checks share a limited number of slots on the host, and a running unit can get a new expected time.">
+<meta name="description" content="The first 0.7 release. Heavy checks share a limited number of slots on the host, and you can change the expected time of a running unit.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-15-jig-0.7.0/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,17 +131,17 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.7.0</h1></div>
 </div>
-<p>The first release of the line 0.7: heavy checks share a limited number of slots on the host, and a running unit can get a new expected time.</p>
+<p>The first 0.7 release. Heavy checks share a limited number of slots on the host, and you can change the expected time of a running unit.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>A row of &quot;checks.tsv&quot; may have a fifth column, its weight, &quot;heavy&quot; or &quot;light&quot;. The host config may set &quot;HEAVY_SLOTS&quot;, the number of heavy rows that may run at once on the host. A heavy row in &quot;jig run-check&quot; waits for a free slot, and the wait does not count toward the time cap of the row.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig wait PROJECT ID --expected MINUTES&quot; gives a running unit a new expected time. Every wait that already runs, and a running &quot;jig batch&quot;, follow the new value.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig start&quot; sets &quot;core.hooksPath&quot; of a product clone to &quot;hooks&quot; when the product tracks files in &quot;hooks/&quot; and no git config sets the value yet. It leaves alone a pre-commit hook that the product tracks.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The product clone inside the &quot;-dev&quot; clone, the place of the releases before 0.6, is no longer found by any tool.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig run-check&quot; handles SIGTERM, SIGHUP and SIGINT: it ends the whole process group of the command, frees its slot and exits 128 plus the signal number.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release prepare&quot; reads every row of &quot;checks.tsv&quot; with the same reader as &quot;jig run-check&quot;. A bad time cap on a row of any account now refuses.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig new&quot; says how to recover when it refuses a product clone with no &quot;-dev&quot; clone beside it.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A row in &quot;checks.tsv&quot; can have a fifth column for its weight, &quot;heavy&quot; or &quot;light&quot;. The host config can set &quot;HEAVY_SLOTS&quot;, the number of heavy rows that may run at once. A heavy row in &quot;jig run-check&quot; waits for a free slot, and the wait does not count against the row&#39;s time limit.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig wait PROJECT ID --expected MINUTES&quot; gives a running unit a new expected time. Waits that are already running, and a running &quot;jig batch&quot;, pick up the new value.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig start&quot; sets &quot;core.hooksPath&quot; to &quot;hooks&quot; in a product clone when the product tracks files in &quot;hooks/&quot; and no git config sets the value yet. It leaves a pre-commit hook that the product tracks alone.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The old layout from before 0.6, with the product clone inside the &quot;-dev&quot; clone, is no longer supported by any tool.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig run-check&quot; handles SIGTERM, SIGHUP and SIGINT. It ends the command&#39;s whole process group, frees its slot and exits with 128 plus the signal number.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release prepare&quot; reads &quot;checks.tsv&quot; with the same code as &quot;jig run-check&quot;. A bad time limit on any account&#39;s row is now an error.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig new&quot; explains how to recover when it rejects a product clone that has no &quot;-dev&quot; clone next to it.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

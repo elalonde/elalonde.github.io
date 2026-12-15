@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.5.0</title>
-<meta name="description" content="The first release of the line 0.5: the term check runs before every commit, the supervisor writes its events to a file, and the status line of Claude Code is part of jig.">
+<meta name="description" content="The first 0.5 release. The term check runs before every commit, the supervisor writes its events to a file, and jig now includes a status line for Claude Code.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-12-jig-0.5.0/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,22 +131,22 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.5.0</h1></div>
 </div>
-<p>The first release of the line 0.5: the term check runs before every commit, the supervisor writes its events to a file, and the status line of Claude Code is part of jig.</p>
+<p>The first 0.5 release. The term check runs before every commit, the supervisor writes its events to a file, and jig now includes a status line for Claude Code.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>A pre-commit hook runs the term check before each commit in a product clone. It refuses the commit when the check fails, runs out of time or is missing. &quot;jig start&quot; and &quot;jig new&quot; install the hook.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch PROJECT events&quot; prints the events of the supervisor as they come. With &quot;--old&quot; it prints the events of the session before.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig-statusline&quot;, the status line of Claude Code. It shows the user, role, branch, model and effort, then the run time, the 5-hour and weekly use, the health note of the host and the model policy warning.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig tag&quot; and &quot;jig start&quot; take the approval tags of the product stage, &quot;spec-X.Y&quot; and &quot;spec-X.YrM&quot;.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The supervisor &quot;jig orch&quot; no longer types into the session of the orchestrator. It appends each event to the file &quot;events.log&quot;, once and in order.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig new&quot; sets the status line in the Claude Code settings of each account to &quot;jig-statusline&quot;.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;MODEL_POLICY&quot; now comes only from the host config and has no default. &quot;jig new&quot; refuses a host config without it.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig trace check&quot; no longer asks for the ledger entry of a release commit, so the check passes inside &quot;jig release prepare&quot;.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The tools of jig no longer ship message-of-the-day lines.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>An inbox file is recorded as announced only after its line is written. A stop between the two now announces the file once at the next start.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig start&quot; refuses a hook path outside the product clone.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The status line treats a reset time that is not a valid clock time as unknown.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A pre-commit hook runs the term check before each commit in a product clone. The commit is blocked if the check fails, times out or is missing. &quot;jig start&quot; and &quot;jig new&quot; install the hook.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch PROJECT events&quot; prints the supervisor&#39;s events as they arrive. With &quot;--old&quot; it prints the events from the previous session.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig-statusline&quot; is a status line for Claude Code. It shows the user, role, branch, model and effort, followed by the run time, the 5-hour and weekly usage, a health note for the host and a model policy warning.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig tag&quot; and &quot;jig start&quot; accept the approval tags of the product stage, &quot;spec-X.Y&quot; and &quot;spec-X.YrM&quot;.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The supervisor, &quot;jig orch&quot;, no longer types into the orchestrator&#39;s session. It appends each event to &quot;events.log&quot;, once and in order.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig new&quot; sets &quot;jig-statusline&quot; as the status line in each account&#39;s Claude Code settings.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;MODEL_POLICY&quot; now comes only from the host config and has no default. &quot;jig new&quot; rejects a host config without it.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig trace check&quot; no longer asks for a ledger entry for a release commit, so it passes inside &quot;jig release prepare&quot;.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>jig&#39;s tools no longer ship message-of-the-day lines.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>An inbox file is marked as announced only after its line is written. If jig stops in between, the file is announced once at the next start.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig start&quot; rejects a hook path outside the product clone.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The status line treats an invalid reset time as unknown.</span></div>
 <div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A tag such as &quot;spec-1.2.3&quot; is no longer read as &quot;spec-1.2&quot;.</span></div>
 </div>
 <div class="cl">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: jig 0.9.0</title>
-<meta name="description" content="The first release of the line 0.9: jig answers the folder trust dialog of Claude Code before a session starts, and a project can give its sessions more folders.">
+<meta name="description" content="The first 0.9 release. jig answers Claude Code&#39;s folder trust dialog before a session starts, and a project can give its sessions access to more folders.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-17-jig-0.9.0/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,17 +131,17 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">jig 0.9.0</h1></div>
 </div>
-<p>The first release of the line 0.9: jig answers the folder trust dialog of Claude Code before a session starts, and a project can give its sessions more folders.</p>
+<p>The first 0.9 release. jig answers Claude Code&#39;s folder trust dialog before a session starts, and a project can give its sessions access to more folders.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>jig marks each folder of a session as trusted in the state file of Claude Code before the session starts, also each folder that the session gets with &quot;--add-dir&quot;. Before, a session that jig started could wait at the trust dialog with nobody to answer it. &quot;jig start&quot;, &quot;jig orch&quot; and &quot;jig new&quot; each print a line &quot;trust ACCOUNT: VALUE&quot;.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>A project can give the sessions of an account more folders in a section &quot;## Directories&quot; of its kickoff record. &quot;jig start&quot; passes them with &quot;--add-dir&quot; and refuses a folder that is not in the approved list of the account.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The supervisor &quot;jig orch&quot; no longer appends the event &quot;hourly update&quot;. An hour with no change still gets its &quot;idle:&quot; line in the updates log of the project.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The supervisor reads &quot;BRANCH&quot; of the conf file at each report poll. After a move to a new version line it fetches the new line and announces only the reports of that line.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig report&quot; accepts a product commit that any origin branch of the product holds when the product has no branch of the conf&#39;s name yet.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig validate prompt&quot; refuses a ROLE section that splits &quot;Spec tag:&quot; over two lines.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The orchestrator templates of &quot;jig new&quot; roll over only when &quot;jig ctx&quot; says so, never at a batch boundary, and upgrade jig at each batch boundary.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Before a session starts, jig marks each of its folders as trusted in Claude Code&#39;s state file, including folders passed with &quot;--add-dir&quot;. Before, a session that jig started could sit at the trust dialog with nobody there to answer it. &quot;jig start&quot;, &quot;jig orch&quot; and &quot;jig new&quot; each print a line &quot;trust ACCOUNT: VALUE&quot;.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A project can give an account&#39;s sessions more folders in a &quot;## Directories&quot; section of its kickoff record. &quot;jig start&quot; passes them with &quot;--add-dir&quot; and rejects any folder that is not on the account&#39;s approved list.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The supervisor no longer writes an &quot;hourly update&quot; event. An hour with no change still gets an &quot;idle:&quot; line in the project&#39;s updates log.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The supervisor reads &quot;BRANCH&quot; from the conf file at each report poll. After a move to a new version line, it fetches the new line and announces only that line&#39;s reports.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>If the product does not yet have the branch named in the conf file, &quot;jig report&quot; accepts a product commit that is on any origin branch.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig validate prompt&quot; rejects a ROLE section that splits &quot;Spec tag:&quot; across two lines.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The orchestrator templates from &quot;jig new&quot; roll over only when &quot;jig ctx&quot; says to, never at a batch boundary, and upgrade jig at each batch boundary.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>

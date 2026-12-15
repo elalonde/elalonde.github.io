@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>elalonde.dev: puron 1.5.0</title>
-<meta name="description" content="The panel button keeps its width when a value gets shorter, so the other sensors and the applets beside Puron do not move.">
+<meta name="description" content="The panel button keeps its width when a value gets shorter, so the other readings and the applets next to Puron stay where they are.">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://elalonde.dev/log/2026-11-17-puron-1.5.0/">
 <link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
@@ -131,14 +131,14 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
 <div class="kv"><span class="k">Subject</span><h1 class="v">puron 1.5.0</h1></div>
 </div>
-<p>The panel button keeps its width when a value gets shorter, so the other sensors and the applets beside Puron do not move.</p>
+<p>The panel button keeps its width when a value gets shorter, so the other readings and the applets next to Puron stay where they are.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The panel button keeps its width when a value gets shorter, so that the other sensors on the button and the applets beside Puron do not move when, for example, a fan drops from 1234 to 0 rpm.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>Each value on the panel button sits in a box as wide as the widest normal value of its kind, such as 888°C for a temperature or 8888 rpm for a fan, and the value is aligned to the right of its box. Most buttons are therefore wider than before.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>A box grows when a value needs more digits, such as a fan at 12000 rpm, and keeps that width. It becomes narrow again only when Puron starts, when a setting that changes the value texts or their size changes (the temperature unit, the decimals, showing or hiding a unit, or the panel or dock text size), or when the sensor leaves the panel button.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The same holds on a vertical panel or dock: each box has the same width as on a horizontal panel and is centered in the column.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The panel button keeps its width when a value gets shorter, for example when a fan drops from 1234 to 0 rpm. The other readings on the button and the applets next to Puron no longer shift.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Each value sits in a box that is as wide as the widest normal value of its kind, such as 888°C for a temperature or 8888 rpm for a fan. The value is right-aligned in its box. Most buttons are wider than before as a result.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>A box grows when a value needs more digits, such as a fan at 12000 rpm, and then keeps that width. It shrinks again only when Puron starts, when the reading leaves the panel button, or when you change a setting that affects the text: the temperature unit, the decimals, whether units are shown, or the panel or dock text size.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The same applies on a vertical panel or dock. Each box is as wide as on a horizontal panel and is centered in the column.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>
