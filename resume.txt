@@ -18,8 +18,6 @@ EXPERIENCE
   Senior Linux Engineer, Axcient                               2009-2013
 
   R&D Engineer, Sun Microsystems                               2007-2009
-    Project Live*: modular software distribution and configuration for
-    data-center systems.
 
 PROJECTS
   libsig1   Signal linked-device client library in C. Clean room.
