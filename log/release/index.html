@@ -129,14 +129,26 @@ main{flex-direction:column;flex-wrap:nowrap}
 <a href="/log/">all</a>
 <span class="chip">release</span>
 <a href="/log/note/">note</a>
-<span class="ml d">23 entries</span>
+<span class="ml d">25 entries</span>
 </div>
 <div class="row hd"><span class="c1"></span><span class="cd">date</span><span class="cp">project</span><span class="cs">version</span></div>
-<div class="row sel" data-href="/log/2026-11-23-puron-1.7.0/">
+<div class="row sel" data-href="/log/2026-12-15-sundog-1.0.2/">
+<span class="c1" aria-hidden="true"></span>
+<span class="cd">2026-12-15</span>
+<span class="cp">sundog</span>
+<span class="cs"><a href="/log/2026-12-15-sundog-1.0.2/" aria-current="true">sundog 1.0.2</a></span>
+</div>
+<div class="row" data-href="/log/2026-12-14-sundog-1.0.0/">
+<span class="c1" aria-hidden="true"></span>
+<span class="cd">2026-12-14</span>
+<span class="cp">sundog</span>
+<span class="cs"><a href="/log/2026-12-14-sundog-1.0.0/">sundog 1.0.0</a></span>
+</div>
+<div class="row" data-href="/log/2026-11-23-puron-1.7.0/">
 <span class="c1" aria-hidden="true"></span>
 <span class="cd">2026-11-23</span>
 <span class="cp">puron</span>
-<span class="cs"><a href="/log/2026-11-23-puron-1.7.0/" aria-current="true">puron 1.7.0</a></span>
+<span class="cs"><a href="/log/2026-11-23-puron-1.7.0/">puron 1.7.0</a></span>
 </div>
 <div class="row" data-href="/log/2026-11-22-puron-1.6.1/">
 <span class="c1" aria-hidden="true"></span>
@@ -276,30 +288,28 @@ main{flex-direction:column;flex-wrap:nowrap}
 </div>
 <div class="col r560">
 <article class="pane act grow" id="pane">
-<div class="t"><span class="tt">log/2026-11-23-puron-1.7.0</span></div>
+<div class="t"><span class="tt">log/2026-12-15-sundog-1.0.2</span></div>
 <div class="b f">
 <div class="swap f">
 <div class="cl">
-<div class="kv"><span class="k">Date</span><span>2026-11-23</span></div>
-<div class="kv"><span class="k">Project</span><span><a href="/projects/puron/">puron</a></span></div>
+<div class="kv"><span class="k">Date</span><span>2026-12-15</span></div>
+<div class="kv"><span class="k">Project</span><span><a href="/projects/sundog/">sundog</a></span></div>
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
-<div class="kv"><span class="k">Subject</span><h1 class="v">puron 1.7.0</h1></div>
+<div class="kv"><span class="k">Subject</span><h1 class="v">sundog 1.0.2</h1></div>
 </div>
-<p>Each temperature in the popup is colored by how hot it runs, and the readings have the look of the Settings and About pages.</p>
+<p>The program is now named cosmic-ext-applet-sundog, and the app icon has a transparent background. The weather, the settings and what the applet shows do not change.</p>
 
 <div class="cl">
 <div class="d">Changes</div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>Each temperature in the popup is colored by how hot it runs: in the normal text color while it is cool, in the theme&#39;s warning color when it runs warm, and in the theme&#39;s red when it runs hot. The limits suit each kind of device, so a CPU or a graphics card may run warmer than a drive before it changes color, and a temperature has the same color whether it is shown in Celsius or in Fahrenheit. Only the value is colored, never the name; fan, voltage and power readings keep the normal text color.</span></div>
-<div class="ch"><span class="plus s" aria-label="added">+</span><span>Each device name in the popup has the icon of its kind of device beside it, such as the CPU, the graphics card, a drive, the Wi-Fi card, a wired network card or a memory module, in that kind&#39;s color.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The readings in the popup now have the look of the Settings and About pages, in the desktop theme&#39;s colors, so that a light and a dark theme both work. Each section heading has a small colored tile with the section&#39;s icon. Each device&#39;s readings sit in a rounded card with a thin divider between two readings, and the fan, voltage and power readings of a section share one card. The readings, their order, their texts and what a click does stay the same, and so does the panel.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The check mark of a pinned reading is in the theme&#39;s accent color, and &quot;Settings&quot; and &quot;About&quot; each have a small icon beside their text.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>On the Settings page, the tile of the section &quot;Generic Sensor Providers&quot; now has the same color as the Temperature tile in the popup.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>On the Settings page, a long label or state line under a sensor provider&#39;s switch now wraps instead of squeezing the switch.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The program is now named cosmic-ext-applet-sundog; it was cosmic-applet-sundog. The COSMIC naming rules keep the prefix cosmic- for System76&#39;s own projects and ask other projects to use cosmic-ext-. The name Sundog and the app ID io.github.elalonde.sundog stay.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Each line that the applet writes to the log now starts with the new name.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The app icon no longer has a blue tile behind the sun. Its background is transparent, so in a store, the launcher or the settings it sits on the page like the icons beside it.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The build and test tools keep their large state, the Flatpak runtimes and the scratch folders of the sway check, in the folder that SUNDOG_CACHE_DIR names.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>
-<div class="kv ind"><span class="k k6">source</span><span class="v"><a href="https://github.com/elalonde/puron/releases/tag/v1.7.0">github.com/elalonde/puron/releases/tag/v1.7.0</a></span></div>
-<div class="kv ind"><span class="k k6">sha256</span><span class="v">ac528fa183ca14c64f3c03b5783650ee78860a7928c7b13970685fd90e971eb5</span></div>
+<div class="kv ind"><span class="k k6">source</span><span class="v"><a href="https://github.com/elalonde/sundog/releases/tag/v1.0.2">github.com/elalonde/sundog/releases/tag/v1.0.2</a></span></div>
+<div class="kv ind"><span class="k k6">sha256</span><span class="v">e631fd519b53a1aac964edfa0041c90def09b11970b0debbd851b8627b95b6cb</span></div>
 </div>
 </div>
 <div class="d ph-hide">j next · k previous · o open as a full page</div>

@@ -4,8 +4,28 @@
 <link rel="self" type="application/atom+xml" href="https://elalonde.dev/log/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://elalonde.dev/log/"/>
 <id>https://elalonde.dev/log/</id>
-<updated>2026-11-24T00:00:00Z</updated>
+<updated>2026-12-15T00:00:00Z</updated>
 <author><name>Eric Lalonde</name><uri>https://elalonde.dev/</uri></author>
+<entry>
+<title>sundog 1.0.2</title>
+<id>https://elalonde.dev/log/2026-12-15-sundog-1.0.2/</id>
+<link rel="alternate" type="text/html" href="https://elalonde.dev/log/2026-12-15-sundog-1.0.2/"/>
+<updated>2026-12-15T00:00:00Z</updated>
+<category term="release"/>
+<category term="sundog"/>
+<summary>The program is now named cosmic-ext-applet-sundog, and the app icon has a transparent background. The weather, the settings and what the applet shows do not change.</summary>
+<content type="html">&lt;p&gt;The program is now named cosmic-ext-applet-sundog, and the app icon has a transparent background. The weather, the settings and what the applet shows do not change.&lt;/p&gt;&lt;p&gt;Changes:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;changed: The program is now named cosmic-ext-applet-sundog; it was cosmic-applet-sundog. The COSMIC naming rules keep the prefix cosmic- for System76&amp;apos;s own projects and ask other projects to use cosmic-ext-. The name Sundog and the app ID io.github.elalonde.sundog stay.&lt;/li&gt;&lt;li&gt;changed: Each line that the applet writes to the log now starts with the new name.&lt;/li&gt;&lt;li&gt;changed: The app icon no longer has a blue tile behind the sun. Its background is transparent, so in a store, the launcher or the settings it sits on the page like the icons beside it.&lt;/li&gt;&lt;li&gt;changed: The build and test tools keep their large state, the Flatpak runtimes and the scratch folders of the sway check, in the folder that SUNDOG_CACHE_DIR names.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Source: https://github.com/elalonde/sundog/releases/tag/v1.0.2&lt;br&gt;sha256: e631fd519b53a1aac964edfa0041c90def09b11970b0debbd851b8627b95b6cb&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>sundog 1.0.0</title>
+<id>https://elalonde.dev/log/2026-12-14-sundog-1.0.0/</id>
+<link rel="alternate" type="text/html" href="https://elalonde.dev/log/2026-12-14-sundog-1.0.0/"/>
+<updated>2026-12-14T00:00:00Z</updated>
+<category term="release"/>
+<category term="sundog"/>
+<summary>A weather applet for the COSMIC panel. It shows the current temperature and conditions on the panel, and a click opens the forecast.</summary>
+<content type="html">&lt;p&gt;A weather applet for the COSMIC panel. It shows the current temperature and conditions on the panel, and a click opens the forecast.&lt;/p&gt;&lt;p&gt;Changes:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;added: The weather icon on the panel follows the time of day, with the moon in its phase on a clear night. Its tooltip gives a short forecast and the age of the data.&lt;/li&gt;&lt;li&gt;added: The popup shows the current conditions, the next 24 hours and the next 5 days. Click an hour or a day to read its forecast in words.&lt;/li&gt;&lt;li&gt;added: Weather alerts for places in the United States appear as cards in the popup and as a &amp;quot;!&amp;quot; on the panel icon. The &amp;quot;!&amp;quot; blinks until you open the popup. A setting changes how fast it blinks, holds it steady or turns it off.&lt;/li&gt;&lt;li&gt;added: Sundog has two weather sources: the US National Weather Service for the United States, and Open-Meteo for anywhere in the world. A US place can use either one.&lt;/li&gt;&lt;li&gt;added: On the settings page you save up to 10 places, found by name or typed as coordinates. You also choose the units, the clock, the decimal mark and how often Sundog refreshes.&lt;/li&gt;&lt;li&gt;added: When you are offline, Sundog shows the forecast it saved last and tells you how old it is.&lt;/li&gt;&lt;li&gt;added: The About page shows the version and the state of the data sources, and copies them for a bug report.&lt;/li&gt;&lt;li&gt;added: Sundog follows COSMIC&amp;apos;s light or dark theme and uses the font you set there.&lt;/li&gt;&lt;li&gt;added: The interface comes in seven languages: English, German, Spanish, French, Italian, Brazilian Portuguese and Swedish.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Source: https://github.com/elalonde/sundog/releases/tag/v1.0.0&lt;br&gt;sha256: 42a1326ab83151041085c504646e9f0068075735e6af7fe712c3f850d3b93615&lt;/p&gt;</content>
+</entry>
 <entry>
 <title>Puron is now in the COSMIC Store!</title>
 <id>https://elalonde.dev/log/2026-11-24-puron/</id>
