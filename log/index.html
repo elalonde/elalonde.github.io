@@ -132,12 +132,19 @@ main{flex-direction:column;flex-wrap:nowrap}
 <a href="/log/feed.xml" class="ml">feed</a>
 </div>
 <div class="row hd"><span class="c1"></span><span class="cd">date</span><span class="cp">project</span><span class="ct">type</span><span class="cs">subject</span></div>
-<div class="row sel" data-href="/log/2026-12-15-sundog-1.0.2/">
+<div class="row sel" data-href="/log/2026-12-17-jig-0.10.24/">
+<span class="c1" aria-hidden="true"></span>
+<span class="cd">2026-12-17</span>
+<span class="cp">jig</span>
+<span class="ct rel">release</span>
+<span class="cs"><a href="/log/2026-12-17-jig-0.10.24/" aria-current="true">jig rollup - 0.10.23 through 0.10.24</a></span>
+</div>
+<div class="row" data-href="/log/2026-12-15-sundog-1.0.2/">
 <span class="c1" aria-hidden="true"></span>
 <span class="cd">2026-12-15</span>
 <span class="cp">sundog</span>
 <span class="ct rel">release</span>
-<span class="cs"><a href="/log/2026-12-15-sundog-1.0.2/" aria-current="true">sundog 1.0.2</a></span>
+<span class="cs"><a href="/log/2026-12-15-sundog-1.0.2/">sundog 1.0.2</a></span>
 </div>
 <div class="row" data-href="/log/2026-12-14-sundog-1.0.0/">
 <span class="c1" aria-hidden="true"></span>
@@ -355,28 +362,33 @@ main{flex-direction:column;flex-wrap:nowrap}
 </div>
 <div class="col r560">
 <article class="pane act grow" id="pane">
-<div class="t"><span class="tt">log/2026-12-15-sundog-1.0.2</span></div>
+<div class="t"><span class="tt">log/2026-12-17-jig-0.10.24</span></div>
 <div class="b f">
 <div class="swap f">
 <div class="cl">
-<div class="kv"><span class="k">Date</span><span>2026-12-15</span></div>
-<div class="kv"><span class="k">Project</span><span><a href="/projects/sundog/">sundog</a></span></div>
+<div class="kv"><span class="k">Date</span><span>2026-12-17</span></div>
+<div class="kv"><span class="k">Project</span><span><a href="/projects/jig/">jig</a></span></div>
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
-<div class="kv"><span class="k">Subject</span><h1 class="v">sundog 1.0.2</h1></div>
+<div class="kv"><span class="k">Subject</span><h1 class="v">jig rollup - 0.10.23 through 0.10.24</h1></div>
 </div>
-<p>The program is renamed to cosmic-ext-applet-sundog, and the app icon has a transparent background. Nothing changes in how Sundog works.</p>
+<p>jig no longer mistakes a unit with a background task for one that has stopped. The files it adds to a product have clearer names, and release notes leave out internal details.</p>
 
 <div class="cl">
-<div class="d">Changes</div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The program is now called cosmic-ext-applet-sundog. It was cosmic-applet-sundog. COSMIC&#39;s naming rules reserve the cosmic- prefix for System76&#39;s own projects and ask other projects to use cosmic-ext-. The name Sundog and the app ID io.github.elalonde.sundog have not changed.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>Log lines from the applet now start with the new name.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The app icon no longer has a blue tile behind the sun. Its background is transparent, so it looks like the other icons around it in a store, the launcher or the settings.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The build and test tools now keep their large files, such as the Flatpak runtimes, in the folder set by SUNDOG_CACHE_DIR.</span></div>
+<div class="d">Changes in 0.10.24 · 2026-12-17</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release prepare&quot; also skips a repeated check when its command sets environment variables with &quot;env&quot; first, as long as the clean-clone build has already run the same make targets.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A unit that ends its turn while a background task is still running, such as a helper agent or a shell command, now counts as busy. Before, &quot;jig wait&quot; could report it as stopped, and &quot;jig batch&quot; would start no more units. If a unit leaves behind a task that never ends, &quot;jig wait&quot; only reports it at its timeout.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.23 · 2026-12-16</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The files that jig adds to a product have neutral names that make sense to a public reader. For example, &quot;tools/lint-a.sh&quot; is now &quot;tools/comment-lint.sh&quot;. The checks themselves are the same.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>Release notes no longer say who requested a change or how many units it took. If a release goes out without passing CI, its notes say so in one plain line.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release prepare&quot; rejects a changelog entry that is missing one of its three sections: what changed, files and formats, and migration.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>jig&#39;s own test suite runs its modules in parallel. In one measurement it took 5.1 minutes, down from 14.5.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>
-<div class="kv ind"><span class="k k6">source</span><span class="v"><a href="https://github.com/elalonde/sundog/releases/tag/v1.0.2">github.com/elalonde/sundog/releases/tag/v1.0.2</a></span></div>
-<div class="kv ind"><span class="k k6">sha256</span><span class="v">e631fd519b53a1aac964edfa0041c90def09b11970b0debbd851b8627b95b6cb</span></div>
+<div class="kv ind"><span class="k k6">source</span><span class="v"><a href="https://github.com/elalonde/jig/releases/tag/v0.10.24">github.com/elalonde/jig/releases/tag/v0.10.24</a></span></div>
+<div class="kv ind"><span class="k k6">sha256</span><span class="v">afc168a71cbf4783e81af5f226de81e6a9b458480f448d7431e8c47f99662204</span></div>
 </div>
 </div>
 <div class="d ph-hide">j next · k previous · o open as a full page</div>
