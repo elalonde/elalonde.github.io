@@ -3,7 +3,7 @@ Systems developer | Idaho, USA
 eric AT lalonde DOT com  github.com/elalonde  elalonde.dev
 
 SUMMARY
-  16 years of experience in userland systems development.
+  19 years of experience in userland systems development.
 
 EXPERIENCE
   Member of Technical Staff, Definitive Intelligence (acquired by Groq)
@@ -52,4 +52,4 @@ PATENTS
     execution environment
     US 8,302,077  https://patents.google.com/patent/US8302077B2
 
-elalonde.dev/resume | updated 2026-12-15
+elalonde.dev/resume | updated 2026-12-17
