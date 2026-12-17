@@ -129,7 +129,7 @@ main{flex-direction:column;flex-wrap:nowrap}
 <span class="c1" aria-hidden="true"></span>
 <div class="pi">
 <div class="ls"><span class="s pt"><a href="/projects/libsig1/" aria-current="page">libsig1</a></span><span class="pk">library</span><span class="pk ml">spec phase</span></div>
-<p>A Signal linked-device client in C, made up of a library and a WeeChat plugin for one-to-one messages. It is a clean-room implementation built from written specs. MIT license.</p>
+<p>A C library that lets a program act as a linked device on a Signal account. It links the device, receives and decrypts messages, and sends text messages. MIT license.</p>
 </div>
 </div>
 <div class="row" data-href="/projects/puron/">
@@ -175,14 +175,9 @@ main{flex-direction:column;flex-wrap:nowrap}
 <div class="kv"><span class="k">Release</span><span class="v">none</span></div>
 <div class="kv"><span class="k">Source</span><span class="v"><a href="https://github.com/elalonde/libsig1">github.com/elalonde/libsig1</a></span></div>
 </div>
-<h2 id="scope">Scope</h2>
-<p>Version 1 is a linked-device client for one-to-one messages. It consists of a C library, libsig1, and a WeeChat plugin that uses it. It is not meant to replace the official clients.</p>
-<h2 id="method">Method</h2>
-<p>The project is a clean-room implementation. A spec writer reads the reference code and writes specs in its own words. A separate implementer, running under a different Unix account, works only from those specs. I review and approve each spec.</p>
-<h2 id="release-rule">Release rule</h2>
-<p>Nothing is released until three reviewers agree that no quality problems remain: the best available model, an independent third-party reviewer, and me. Any concession is written down and is temporary.</p>
-<h2 id="after-release">After release</h2>
-<p>I will keep improving the library and keep up with changes to the upstream protocol.</p>
+<p>libsig1 is a C library that lets a program act as a linked device on a Signal account. It links the device to the account, receives and decrypts the account's messages, and sends text messages.</p>
+<p>The goal is one-to-one Signal text chat from other programs, starting with the terminal. A plugin for WeeChat and a command-line client are planned on top of the library.</p>
+<p>libsig1 is built to fit inside an existing program. It starts no threads and keeps no files, and the host program supplies the network connections, the storage and the event loop. A program that does its own networking can use the encryption on its own.</p>
 
 </div>
 </article>
