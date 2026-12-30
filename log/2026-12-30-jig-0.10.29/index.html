@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>elalonde.dev: jig rollup - 0.10.25 through 0.10.29</title>
+<meta name="description" content="Two implementer accounts can now work on one project at the same time. jig now wakes the orchestrator when an account has no work. The default context limits are now 400,000 and 430,000 tokens.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://elalonde.dev/log/2026-12-30-jig-0.10.29/">
+<link rel="alternate" type="application/atom+xml" title="elalonde.dev log" href="/log/feed.xml">
+<link rel="stylesheet" href="/colors.css">
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-mono-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-mono-semibold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-mono-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Weather Emoji";src:url(/fonts/emoji-weather.woff2) format("woff2");font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{--gap:26px;--k:8ch;margin:0;background:var(--bg);color:var(--fg);font-family:"IBM Plex Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:16px;line-height:26px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-size:inherit;line-height:inherit;font-weight:600;color:var(--bright);min-width:0}
+p{max-width:72ch;text-wrap:pretty}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+a:hover{background:var(--accent);color:var(--bg);text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.screen{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:stretch}
+main.z{flex-direction:column;flex-wrap:nowrap}
+.col{min-width:0;display:flex;flex-direction:column}
+.c480{flex:1 1 480px}.c560{flex:1 1 560px}
+.r600{flex:999 1 600px}.r560{flex:999 1 560px}
+.r600,.r560{border-left:1px solid var(--rule)}
+.pane{display:flex;flex-direction:column;padding:0 0 var(--gap)}
+.grow{flex:1 1 auto}.gl:last-child{flex:1 1 auto}
+.t{display:flex;align-items:center;column-gap:1ch;color:var(--dim)}
+.t::before,.t::after{content:"";height:1px;background:var(--rule)}
+.t::before{flex:0 0 2ch}.t::after{flex:1 1 auto}
+.act>.t{color:var(--active-title);font-weight:600}
+.act>.t::before,.act>.t::after{background:var(--active-line)}
+.act>.t>span{background:var(--active-title-bg);padding:var(--active-title-pad)}
+.b{padding:0 2ch}
+.f>*+*{margin-top:var(--gap)}
+.f>h2+*{margin-top:0}
+.d{color:var(--dim)}
+.s{font-weight:600}
+.hi{color:var(--bright);font-weight:600}
+.kv,.ls{display:flex;flex-wrap:wrap;column-gap:2ch}
+.k{flex:0 0 var(--k);color:var(--dim)}
+.k6{flex-basis:6ch}.k7{flex-basis:7ch}.k9{flex-basis:9ch}.k10{flex-basis:10ch}.k13{flex-basis:13ch}
+.v{flex:1 1 30ch;min-width:0;overflow-wrap:anywhere}
+.v20{flex-basis:20ch}.v36{flex-basis:36ch}
+.cl{display:flex;flex-direction:column}
+.row{display:flex;column-gap:2ch;padding:0 2ch}
+.c1{flex:0 0 1ch}
+.cd{flex:0 0 10ch;color:var(--dim)}
+.cp,.ct{flex:0 0 7ch}
+.ct{color:var(--dim)}
+.rel{color:var(--accent);font-weight:600}
+.cs,.pd,.pi{flex:1 1 0;min-width:0}
+.hd,.hd>*{color:var(--dim)}
+.pn{flex:0 0 8ch;font-weight:600}
+.pk{color:var(--dim)}
+.ml{margin-left:auto}
+.wd{flex:0 0 3ch;color:var(--dim)}
+.wf{flex:0 0 8ch}
+.wt{flex:0 0 5ch;text-align:right}
+.wx{font-family:"Weather Emoji","Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.items{display:flex;flex-direction:column;gap:var(--gap)}
+.sel{background:var(--surface)}
+.pick [data-href]{cursor:pointer}
+.sel .c1::before{content:">";color:var(--sel-accent);font-weight:600}
+.sel .cd,.sel .ct,.sel .pk{color:var(--sel-dim)}
+.sel .rel{color:var(--sel-accent)}
+.sel .cs a,.sel .pt a{color:var(--bright);font-weight:600;text-decoration:none}
+.sel .cs a:hover,.sel .pt a:hover{color:var(--bg)}
+.chip{background:var(--fg);color:var(--bg);font-weight:600;padding:0 1ch}
+.ch{display:flex;column-gap:1ch;padding-left:2ch}
+.ind{padding-left:2ch}
+.plus{color:var(--plus)}.star{color:var(--star)}.bang{color:var(--bang)}
+.bar{display:flex;flex-wrap:wrap;column-gap:2ch;padding:0 1ch;background:var(--bar-bg);color:var(--bar-fg)}
+.bar a{color:var(--bar-fg);text-decoration:none}
+.bar a:hover{background:var(--chip-bg);color:var(--chip-fg)}
+.bar a:focus-visible{outline:2px solid var(--chip-bg)}
+.bar .cur{background:var(--chip-bg);color:var(--chip-fg);font-weight:600;padding:0 1ch}
+.bar .sch{margin-left:auto}
+.bar .sch:empty::after{content:var(--scheme-name)}
+@media (max-width:699.98px){
+body{--gap:22px;--k:7ch;font-size:14px;line-height:22px}
+main{flex-direction:column;flex-wrap:nowrap}
+.col{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}
+.ph-hide,.hd,.c1,.bar .host,.bar .sch{display:none}
+.tap .kv{min-height:44px;align-items:center}
+.tap a{display:inline-block;padding:11px 0}
+.row{flex-wrap:wrap;position:relative}
+.row .cd,.row .cp,.row .ct{flex:0 0 auto}
+.row .cs,.prow .pn,.prow .pd{flex:1 0 100%}
+.row .cs a::after,.row .pn a::after,.row .pt a::after{content:"";position:absolute;inset:0}
+.sel{background:none}
+.sel .cs a,.sel .pt a{color:var(--link);text-decoration:underline}
+.sel .cs a{font-weight:400}
+.sel .cd,.sel .ct,.sel .pk{color:var(--dim)}
+.sel .rel{color:var(--accent)}
+.bar{align-items:center}
+.bar a{padding:11px 0}
+.bar .cur{padding:11px 1ch}
+}
+</style>
+</head>
+<body>
+<div class="screen">
+<nav aria-label="Site" class="bar">
+<span class="host s">[elalonde.dev]</span>
+<a href="/">0:home</a>
+<a href="/projects/">1:projects</a>
+<a href="/log/" aria-current="page" class="cur">2:log*Z</a>
+<a href="/resume/">3:résumé</a>
+
+<span class="sch"></span>
+</nav>
+
+
+<main class="z">
+<article class="pane act grow" id="entry">
+<div class="t"><span class="tt">log/2026-12-30-jig-0.10.29</span></div>
+<div class="b f">
+<div class="swap f">
+<div class="cl">
+<div class="kv"><span class="k">Date</span><span>2026-12-30</span></div>
+<div class="kv"><span class="k">Project</span><span><a href="/projects/jig/">jig</a></span></div>
+<div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
+<div class="kv"><span class="k">Subject</span><h1 class="v">jig rollup - 0.10.25 through 0.10.29</h1></div>
+</div>
+<p>Two implementer accounts can now work on one project at the same time. jig now wakes the orchestrator when an account has no work. The default context limits are now 400,000 and 430,000 tokens.</p>
+
+<div class="cl">
+<div class="d">Changes in 0.10.29 · 2026-12-30</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The new command &quot;jig readback&quot; records the result of a command block that the owner runs in plain bash. Some blocks must run in the owner&#39;s own terminal, for example for a login. In earlier releases such a block gave no result, and the orchestrator did not wake when the block ended. The orchestrator is the agent session that directs the work of a project.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The &quot;ORCHESTRATOR.md&quot; template for new projects shows how to write such a block. The block sends its result to &quot;jig readback&quot; when a step fails and when the owner stops it with Ctrl-C.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A hold stops the start of new units in a project. A hold can now have an end point. &quot;jig hold --until&quot; with a time holds the project now and releases it at that time.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig unhold --until&quot; releases the project now and holds it again later. The end point is a time, or the ID of a unit. With an ID, the hold starts when that unit reports OK.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch status&quot; now prints a line that shows the hold and its end point.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig run-check --skip-passed&quot; skips a check that passed at the current commit of the product. A skipped check runs no command and exits 0.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A row of a batch can now depend on a row of a different batch that runs at the same time. The row waits until the other row closes OK. In earlier releases, jig did not start such a row.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>If the rows of two batches wait for each other, each batch skips those rows. It continues with its other rows.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The background loop of &quot;jig orch&quot; now reads the role accounts from the project&#39;s conf file at each poll. If you add an account while the loop runs, the loop includes it without a restart.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The exit file of a check now has two or three lines. They are the exit code, the product commit of the run, and &quot;skipped&quot; for a skipped check. A script that compares the full file with &quot;0&quot; must read only the first line.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>After the upgrade, start the loop of each active project again at the next batch boundary. An end point with a time operates only in a loop that started with 0.10.29.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The watcher is the command that an orchestrator runs to wait for the next event of a unit. It now ends when that unit reports OK, also when the unit is a row of a batch. In earlier releases the orchestrator continued to sleep. One project lost 4.5 hours of an account in this way.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The orchestrator writes in the waiting file why it waits. A reason in this file now applies only until the next report. In earlier releases, an old reason could stop the idle line of an account for hours.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig report&quot; now pushes the report commit when &quot;git add&quot; fails and the commit is successful. In earlier releases the commit stayed in the local clone, and the next &quot;jig report&quot; refused to run.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.28 · 2026-12-28</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The key &quot;IMPL_ACCOUNT&quot; in the conf file can now name two or more implementer accounts, with spaces between the names. Two implementer units of one project can then run at the same time, one in each account.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Each implementer account has its own lock, its own clones and its own worktree. Only one task runs in each account at a time, as before.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;REV_ACCOUNT&quot; can name each implementer account. A review can then run in the account of the unit that it reviews.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig run-check&quot; and &quot;jig release prepare&quot; now accept a check row of each implementer account.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>This release cleans the code of jig&#39;s tools and tests. Code that several tools copied is now in shared modules, and the tests share their helpers. The output, the exit codes and the usage texts of the tools are the same.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>A project with two implementer accounts does the upgrade in this sequence. First the owner adds the two accounts to the conf files. Then the orchestrator runs &quot;jig upgrade&quot; at a batch boundary.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig wait&quot; and the watcher now fetch into a git ref of their own. In earlier releases they used the same ref as &quot;jig start&quot;, &quot;jig close&quot; and &quot;jig report&quot;. Two fetches at the same time could fail, and the batch then stopped although it had no fault.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>One lock on the orchestrator&#39;s clone now puts &quot;jig start&quot;, &quot;jig report&quot; and &quot;jig close&quot; in sequence, also between two batches of one project. In earlier releases, &quot;jig report&quot; could find the unpushed commit of a different batch and refuse to run.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A command that finds the lock held waits for a maximum of 300 seconds. Then it refuses and changes nothing. &quot;JIG_CLONE_LOCK_WAIT&quot; sets a different time.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The file &quot;status.log&quot; records the start and the end of each unit. If the status commit of &quot;jig start&quot; fails, the file now stays as it was. In earlier releases the start line stayed in the file, and each &quot;jig close&quot; after that refused to run.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.27 · 2026-12-27</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The default context limits of &quot;jig ctx&quot; and &quot;jig wait&quot; are now 400,000 and 430,000 tokens for all roles. The earlier defaults were 200,000 and 230,000.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>At the first limit, a session starts no new step. At the second limit, it stops after its last complete pushed commit.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The settings &quot;JIG_CTX_SOFT&quot;, &quot;JIG_CTX_HARD&quot;, &quot;JIG_UNIT_CTX_SOFT&quot; and &quot;JIG_UNIT_CTX_HARD&quot; continue to override the defaults. The watcher and &quot;jig batch&quot; do not need these settings for the new limits.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The templates for new projects now give the limits as 400k and 430k. They tell the orchestrator to plan each task for a context of up to 400k tokens. Steps that read the same files go into one task.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>After the upgrade, each active project copies the new template text into its own &quot;CLAUDE.md&quot; and &quot;ORCHESTRATOR.md&quot;. It also removes its own settings for the limits.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.26 · 2026-12-25</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The background loop of &quot;jig orch&quot; now wakes the orchestrator when one worker account has no unit while a unit runs in a different account. It writes a line that starts with &quot;idle:&quot; and the account name to the event file.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>In earlier releases the idle line was for the full project only. An orchestrator could sleep for hours while one account had no work.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The watcher now accepts the ID of a batch row that did not start yet. It waits for the row to start, and then it waits for the unit.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig close --no-fill&quot; closes a unit and does not change its report.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig batch&quot; now releases an account when no row of that account can start or run. A second batch can then use the account. In earlier releases the batch kept each account until the batch ended.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig close&quot; now fills the report of a unit if &quot;jig report&quot; did not run for it. In earlier releases such a report kept &quot;checks: none&quot; and &quot;context: none&quot;. If &quot;jig report&quot; fails, &quot;jig close&quot; refuses and changes nothing.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The &quot;ORCHESTRATOR.md&quot; template now tells the orchestrator to give work to each idle account before each wait. If an account must stay idle, the orchestrator writes the reason in the waiting file.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>After the upgrade, each active project copies the new template text into its &quot;ORCHESTRATOR.md&quot; and starts its loop again.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>You can now run &quot;jig release prepare&quot; again after fix commits that follow an earlier release commit of the same version. The command makes the release commit again as an empty commit. In earlier releases the second run failed and did not say what to do.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A late &quot;STOPPED&quot; report from an earlier start of a batch row does not end a new watcher of that row.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.25 · 2026-12-20</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>jig has a new &quot;README.md&quot;. It tells a new reader what jig is for and how it works.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>In &quot;~/.claude/usage.json&quot;, the key &quot;five_hour&quot; is now optional. A program that reads the file must accept a file without this key. The file never shows 0 in place of a window that is not there.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The status line writes the usage of the Claude account to &quot;~/.claude/usage.json&quot;. It now writes the file when Claude Code gives a weekly window but no 5-hour window. In earlier releases it wrote nothing in that case.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Because of that fault, the weekly usage in the file stayed old. A tool that reads the file could not see that the weekly limit was near.</span></div>
+</div>
+<div class="cl">
+<div class="d">Get it</div>
+<div class="kv ind"><span class="k k6">source</span><span class="v"><a href="https://github.com/elalonde/jig/releases/tag/v0.10.29">github.com/elalonde/jig/releases/tag/v0.10.29</a></span></div>
+<div class="kv ind"><span class="k k6">sha256</span><span class="v">d7f382b22e41dfce03b0fcf13275183decda8434329dcbd6d5801eea85e60dd7</span></div>
+</div>
+</div>
+<nav aria-label="Entries" class="cl tap">
+<div class="kv"><span class="k">older</span><span class="v"><a href="/log/2026-12-27-sundog-1.1.0/" data-key="j">sundog rollup - 1.0.3 through 1.1.0</a></span></div>
+<div class="kv"><span class="k">index</span><span class="v"><a href="/log/" data-key="q">log</a></span></div>
+</nav>
+<div class="d ph-hide">j older · k newer · q back to the log</div>
+</div>
+</article>
+
+</main>
+<nav aria-label="Site" class="bar">
+<span class="host s">[elalonde.dev]</span>
+<a href="/">0:home</a>
+<a href="/projects/">1:projects</a>
+<a href="/log/" aria-current="page" class="cur">2:log*Z</a>
+<a href="/resume/">3:résumé</a>
+
+<span class="sch"></span>
+</nav>
+</div>
+<script>
+/* Optional keys and clicks. j/k move in a list or between entries, o
+   opens the selected entry, q goes back to the log. In a list with an
+   entry pane, a click on a row outside its link shows that entry in
+   the pane. The site works without this. */
+(function(){
+var L=document.querySelector("[data-nav]");
+function rows(){return [].slice.call(L.querySelectorAll("[data-href]"))}
+function cur(R){var i=-1;R.forEach(function(r,n){if(r.classList.contains("sel"))i=n});return i}
+function mark(r,on){var a=r.querySelector("a");r.classList.toggle("sel",on);
+if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")}
+/* Select row n of R and show its entry in the pane. */
+function show(R,n){var i=cur(R);
+if(n==i)return;
+if(i>=0)mark(R[i],false);
+mark(R[n],true);
+fetch(R[n].dataset.href).then(function(r){return r.text()}).then(function(t){
+var x=new DOMParser().parseFromString(t,"text/html"),P=document.getElementById("pane"),h=x.querySelector("#entry .swap").innerHTML;
+if(P.dataset.h)h=h.replace(/<(\/?)h1/g,"<$1h"+P.dataset.h);
+P.querySelector(".tt").textContent=x.querySelector("#entry .tt").textContent;
+P.querySelector(".swap").innerHTML=h})}
+document.addEventListener("keydown",function(e){
+if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest("input,textarea,select,[contenteditable]"))return;
+var a=document.querySelector('[data-key="'+e.key+'"]');
+if(a){location.href=a.href;return}
+if(!L||"jko".indexOf(e.key)<0)return;
+var R=rows(),i=cur(R);
+if(e.key=="o"){if(i>=0)location.href=R[i].dataset.href;return}
+var n=e.key=="j"?i+1:i-1;
+if(n<0||n>=R.length)return;
+if(L.dataset.nav=="go"){location.href=R[n].dataset.href;return}
+show(R,n);
+});
+if(L&&L.dataset.nav=="swap"){
+L.classList.add("pick");
+L.addEventListener("click",function(e){
+var r=e.target.closest("[data-href]");
+if(!r||e.target.closest("a")||String(getSelection()))return;
+var R=rows();show(R,R.indexOf(r));
+})}
+})();
+/* The mirror on GitHub Pages is the same build. Only there, the status
+   bar names the mirror. Without this, it says [elalonde.dev]. */
+if(location.hostname=="elalonde.github.io")
+[].forEach.call(document.querySelectorAll(".bar .host"),function(h){h.textContent="[elalonde.github.io]"});
+</script>
+
+</body>
+</html>
+

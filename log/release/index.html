@@ -129,14 +129,26 @@ main{flex-direction:column;flex-wrap:nowrap}
 <a href="/log/">all</a>
 <span class="chip">release</span>
 <a href="/log/note/">note</a>
-<span class="ml d">28 entries</span>
+<span class="ml d">30 entries</span>
 </div>
 <div class="row hd"><span class="c1"></span><span class="cd">date</span><span class="cp">project</span><span class="cs">version</span></div>
-<div class="row sel" data-href="/log/2026-12-17-jig-0.10.24/">
+<div class="row sel" data-href="/log/2026-12-30-jig-0.10.29/">
+<span class="c1" aria-hidden="true"></span>
+<span class="cd">2026-12-30</span>
+<span class="cp">jig</span>
+<span class="cs"><a href="/log/2026-12-30-jig-0.10.29/" aria-current="true">jig rollup - 0.10.25 through 0.10.29</a></span>
+</div>
+<div class="row" data-href="/log/2026-12-27-sundog-1.1.0/">
+<span class="c1" aria-hidden="true"></span>
+<span class="cd">2026-12-27</span>
+<span class="cp">sundog</span>
+<span class="cs"><a href="/log/2026-12-27-sundog-1.1.0/">sundog rollup - 1.0.3 through 1.1.0</a></span>
+</div>
+<div class="row" data-href="/log/2026-12-17-jig-0.10.24/">
 <span class="c1" aria-hidden="true"></span>
 <span class="cd">2026-12-17</span>
 <span class="cp">jig</span>
-<span class="cs"><a href="/log/2026-12-17-jig-0.10.24/" aria-current="true">jig rollup - 0.10.23 through 0.10.24</a></span>
+<span class="cs"><a href="/log/2026-12-17-jig-0.10.24/">jig rollup - 0.10.23 through 0.10.24</a></span>
 </div>
 <div class="row" data-href="/log/2026-12-15-sundog-1.0.2/">
 <span class="c1" aria-hidden="true"></span>
@@ -306,33 +318,79 @@ main{flex-direction:column;flex-wrap:nowrap}
 </div>
 <div class="col r560">
 <article class="pane act grow" id="pane">
-<div class="t"><span class="tt">log/2026-12-17-jig-0.10.24</span></div>
+<div class="t"><span class="tt">log/2026-12-30-jig-0.10.29</span></div>
 <div class="b f">
 <div class="swap f">
 <div class="cl">
-<div class="kv"><span class="k">Date</span><span>2026-12-17</span></div>
+<div class="kv"><span class="k">Date</span><span>2026-12-30</span></div>
 <div class="kv"><span class="k">Project</span><span><a href="/projects/jig/">jig</a></span></div>
 <div class="kv"><span class="k">Type</span><span class="rel">release</span></div>
-<div class="kv"><span class="k">Subject</span><h1 class="v">jig rollup - 0.10.23 through 0.10.24</h1></div>
+<div class="kv"><span class="k">Subject</span><h1 class="v">jig rollup - 0.10.25 through 0.10.29</h1></div>
 </div>
-<p>jig no longer mistakes a unit with a background task for one that has stopped. The files it adds to a product have clearer names, and release notes leave out internal details.</p>
+<p>Two implementer accounts can now work on one project at the same time. jig now wakes the orchestrator when an account has no work. The default context limits are now 400,000 and 430,000 tokens.</p>
 
 <div class="cl">
-<div class="d">Changes in 0.10.24 · 2026-12-17</div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release prepare&quot; also skips a repeated check when its command sets environment variables with &quot;env&quot; first, as long as the clean-clone build has already run the same make targets.</span></div>
-<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A unit that ends its turn while a background task is still running, such as a helper agent or a shell command, now counts as busy. Before, &quot;jig wait&quot; could report it as stopped, and &quot;jig batch&quot; would start no more units. If a unit leaves behind a task that never ends, &quot;jig wait&quot; only reports it at its timeout.</span></div>
+<div class="d">Changes in 0.10.29 · 2026-12-30</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The new command &quot;jig readback&quot; records the result of a command block that the owner runs in plain bash. Some blocks must run in the owner&#39;s own terminal, for example for a login. In earlier releases such a block gave no result, and the orchestrator did not wake when the block ended. The orchestrator is the agent session that directs the work of a project.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The &quot;ORCHESTRATOR.md&quot; template for new projects shows how to write such a block. The block sends its result to &quot;jig readback&quot; when a step fails and when the owner stops it with Ctrl-C.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A hold stops the start of new units in a project. A hold can now have an end point. &quot;jig hold --until&quot; with a time holds the project now and releases it at that time.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig unhold --until&quot; releases the project now and holds it again later. The end point is a time, or the ID of a unit. With an ID, the hold starts when that unit reports OK.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig orch status&quot; now prints a line that shows the hold and its end point.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig run-check --skip-passed&quot; skips a check that passed at the current commit of the product. A skipped check runs no command and exits 0.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>A row of a batch can now depend on a row of a different batch that runs at the same time. The row waits until the other row closes OK. In earlier releases, jig did not start such a row.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>If the rows of two batches wait for each other, each batch skips those rows. It continues with its other rows.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The background loop of &quot;jig orch&quot; now reads the role accounts from the project&#39;s conf file at each poll. If you add an account while the loop runs, the loop includes it without a restart.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The exit file of a check now has two or three lines. They are the exit code, the product commit of the run, and &quot;skipped&quot; for a skipped check. A script that compares the full file with &quot;0&quot; must read only the first line.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>After the upgrade, start the loop of each active project again at the next batch boundary. An end point with a time operates only in a loop that started with 0.10.29.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The watcher is the command that an orchestrator runs to wait for the next event of a unit. It now ends when that unit reports OK, also when the unit is a row of a batch. In earlier releases the orchestrator continued to sleep. One project lost 4.5 hours of an account in this way.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The orchestrator writes in the waiting file why it waits. A reason in this file now applies only until the next report. In earlier releases, an old reason could stop the idle line of an account for hours.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig report&quot; now pushes the report commit when &quot;git add&quot; fails and the commit is successful. In earlier releases the commit stayed in the local clone, and the next &quot;jig report&quot; refused to run.</span></div>
 </div>
 <div class="cl">
-<div class="d">Changes in 0.10.23 · 2026-12-16</div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>The files that jig adds to a product have neutral names that make sense to a public reader. For example, &quot;tools/lint-a.sh&quot; is now &quot;tools/comment-lint.sh&quot;. The checks themselves are the same.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>Release notes no longer say who requested a change or how many units it took. If a release goes out without passing CI, its notes say so in one plain line.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig release prepare&quot; rejects a changelog entry that is missing one of its three sections: what changed, files and formats, and migration.</span></div>
-<div class="ch"><span class="star s" aria-label="changed">*</span><span>jig&#39;s own test suite runs its modules in parallel. In one measurement it took 5.1 minutes, down from 14.5.</span></div>
+<div class="d">Changes in 0.10.28 · 2026-12-28</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The key &quot;IMPL_ACCOUNT&quot; in the conf file can now name two or more implementer accounts, with spaces between the names. Two implementer units of one project can then run at the same time, one in each account.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>Each implementer account has its own lock, its own clones and its own worktree. Only one task runs in each account at a time, as before.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;REV_ACCOUNT&quot; can name each implementer account. A review can then run in the account of the unit that it reviews.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig run-check&quot; and &quot;jig release prepare&quot; now accept a check row of each implementer account.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>This release cleans the code of jig&#39;s tools and tests. Code that several tools copied is now in shared modules, and the tests share their helpers. The output, the exit codes and the usage texts of the tools are the same.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>A project with two implementer accounts does the upgrade in this sequence. First the owner adds the two accounts to the conf files. Then the orchestrator runs &quot;jig upgrade&quot; at a batch boundary.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>&quot;jig wait&quot; and the watcher now fetch into a git ref of their own. In earlier releases they used the same ref as &quot;jig start&quot;, &quot;jig close&quot; and &quot;jig report&quot;. Two fetches at the same time could fail, and the batch then stopped although it had no fault.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>One lock on the orchestrator&#39;s clone now puts &quot;jig start&quot;, &quot;jig report&quot; and &quot;jig close&quot; in sequence, also between two batches of one project. In earlier releases, &quot;jig report&quot; could find the unpushed commit of a different batch and refuse to run.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A command that finds the lock held waits for a maximum of 300 seconds. Then it refuses and changes nothing. &quot;JIG_CLONE_LOCK_WAIT&quot; sets a different time.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The file &quot;status.log&quot; records the start and the end of each unit. If the status commit of &quot;jig start&quot; fails, the file now stays as it was. In earlier releases the start line stayed in the file, and each &quot;jig close&quot; after that refused to run.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.27 · 2026-12-27</div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The default context limits of &quot;jig ctx&quot; and &quot;jig wait&quot; are now 400,000 and 430,000 tokens for all roles. The earlier defaults were 200,000 and 230,000.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>At the first limit, a session starts no new step. At the second limit, it stops after its last complete pushed commit.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The settings &quot;JIG_CTX_SOFT&quot;, &quot;JIG_CTX_HARD&quot;, &quot;JIG_UNIT_CTX_SOFT&quot; and &quot;JIG_UNIT_CTX_HARD&quot; continue to override the defaults. The watcher and &quot;jig batch&quot; do not need these settings for the new limits.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The templates for new projects now give the limits as 400k and 430k. They tell the orchestrator to plan each task for a context of up to 400k tokens. Steps that read the same files go into one task.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>After the upgrade, each active project copies the new template text into its own &quot;CLAUDE.md&quot; and &quot;ORCHESTRATOR.md&quot;. It also removes its own settings for the limits.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.26 · 2026-12-25</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The background loop of &quot;jig orch&quot; now wakes the orchestrator when one worker account has no unit while a unit runs in a different account. It writes a line that starts with &quot;idle:&quot; and the account name to the event file.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>In earlier releases the idle line was for the full project only. An orchestrator could sleep for hours while one account had no work.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>The watcher now accepts the ID of a batch row that did not start yet. It waits for the row to start, and then it waits for the unit.</span></div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>&quot;jig close --no-fill&quot; closes a unit and does not change its report.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig batch&quot; now releases an account when no row of that account can start or run. A second batch can then use the account. In earlier releases the batch kept each account until the batch ended.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>&quot;jig close&quot; now fills the report of a unit if &quot;jig report&quot; did not run for it. In earlier releases such a report kept &quot;checks: none&quot; and &quot;context: none&quot;. If &quot;jig report&quot; fails, &quot;jig close&quot; refuses and changes nothing.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>The &quot;ORCHESTRATOR.md&quot; template now tells the orchestrator to give work to each idle account before each wait. If an account must stay idle, the orchestrator writes the reason in the waiting file.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>After the upgrade, each active project copies the new template text into its &quot;ORCHESTRATOR.md&quot; and starts its loop again.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>You can now run &quot;jig release prepare&quot; again after fix commits that follow an earlier release commit of the same version. The command makes the release commit again as an empty commit. In earlier releases the second run failed and did not say what to do.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>A late &quot;STOPPED&quot; report from an earlier start of a batch row does not end a new watcher of that row.</span></div>
+</div>
+<div class="cl">
+<div class="d">Changes in 0.10.25 · 2026-12-20</div>
+<div class="ch"><span class="plus s" aria-label="added">+</span><span>jig has a new &quot;README.md&quot;. It tells a new reader what jig is for and how it works.</span></div>
+<div class="ch"><span class="star s" aria-label="changed">*</span><span>In &quot;~/.claude/usage.json&quot;, the key &quot;five_hour&quot; is now optional. A program that reads the file must accept a file without this key. The file never shows 0 in place of a window that is not there.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>The status line writes the usage of the Claude account to &quot;~/.claude/usage.json&quot;. It now writes the file when Claude Code gives a weekly window but no 5-hour window. In earlier releases it wrote nothing in that case.</span></div>
+<div class="ch"><span class="bang s" aria-label="fixed">!</span><span>Because of that fault, the weekly usage in the file stayed old. A tool that reads the file could not see that the weekly limit was near.</span></div>
 </div>
 <div class="cl">
 <div class="d">Get it</div>
-<div class="kv ind"><span class="k k6">source</span><span class="v"><a href="https://github.com/elalonde/jig/releases/tag/v0.10.24">github.com/elalonde/jig/releases/tag/v0.10.24</a></span></div>
-<div class="kv ind"><span class="k k6">sha256</span><span class="v">afc168a71cbf4783e81af5f226de81e6a9b458480f448d7431e8c47f99662204</span></div>
+<div class="kv ind"><span class="k k6">source</span><span class="v"><a href="https://github.com/elalonde/jig/releases/tag/v0.10.29">github.com/elalonde/jig/releases/tag/v0.10.29</a></span></div>
+<div class="kv ind"><span class="k k6">sha256</span><span class="v">d7f382b22e41dfce03b0fcf13275183decda8434329dcbd6d5801eea85e60dd7</span></div>
 </div>
 </div>
 <div class="d ph-hide">j next · k previous · o open as a full page</div>
